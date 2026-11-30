@@ -10,7 +10,9 @@ export type Block =
   | { type: "p"; text: string; link?: { href: string; label: string } }
   | { type: "math"; latex: string }
   | { type: "list"; items: string[] }
-  | { type: "table"; caption: string; headers: string[]; rows: string[][] };
+  | { type: "table"; caption: string; headers: string[]; rows: string[][] }
+  /** An illustration inside a section, with its caption. */
+  | { type: "figure"; image: Illustration };
 
 export interface Guide {
   slug: string;

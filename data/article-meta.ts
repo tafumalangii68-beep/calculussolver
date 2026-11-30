@@ -81,6 +81,15 @@ export const articleMeta: Record<string, ArticleMeta> = {
       { after: "mvt", kind: "tip", text: "To find c, solve f(c) = f_avg and keep only the solutions that lie in [a, b]." },
     ],
   },
+  "how-to-find-a-taylor-polynomial": {
+    category: "Series",
+    related: ["taylor-series-calculator", "derivative-calculator", "second-derivative-calculator", "limit-calculator"],
+    callouts: [
+      { after: "formula", kind: "tip", text: "Build a table of k, f⁽ᵏ⁾(a) and f⁽ᵏ⁾(a)/k! first. Writing the polynomial is then just reading down the last column." },
+      { after: "maclaurin", kind: "tip", text: "For a function of 2x, x² or −x, substitute into a known Maclaurin polynomial instead of differentiating from scratch." },
+      { after: "error", kind: "note", text: "A Taylor polynomial is a local approximation: excellent near the center, often poor far away from it." },
+    ],
+  },
   "how-to-identify-inflection-points-using-the-second-derivative": {
     category: "Derivatives",
     related: ["second-derivative-calculator", "critical-points-calculator", "derivative-calculator"],

@@ -143,6 +143,8 @@ export default function HowItWorksPage() {
 
       <p>
         <strong>Try it:</strong> <Link href="/taylor-series-calculator">Taylor Series Calculator</Link>
+        {" · "}
+        <strong>Learn it:</strong> <Link href="/blog/how-to-find-a-taylor-polynomial">How to find a Taylor polynomial</Link>
       </p>
 
       <h2>8. Critical points</h2>

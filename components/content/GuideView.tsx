@@ -75,6 +75,8 @@ function BlockView({ block }: { block: Block }) {
           </table>
         </div>
       );
+    case "figure":
+      return <ContentFigure image={block.image} className="my-6" />;
   }
 }
 

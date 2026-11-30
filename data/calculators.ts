@@ -160,7 +160,7 @@ const coreCalculators: Record<string, CalculatorPage> = {
       { q: "How does the calculator know which rule to apply?", a: "It looks at the outermost operation of the expression. A sum gets the sum rule, a product the product rule, a quotient the quotient rule, and a function of something other than plain x gets the chain rule. It then works inward." },
     ],
     related: ["second-derivative-calculator", "chain-rule-calculator", "partial-derivative-calculator", "implicit-differentiation-calculator", "critical-points-calculator", "leibniz-vs-lagrange-notation-calculator"],
-    articles: ["how-to-find-the-derivative-of-a-function", "how-to-find-critical-points-and-classify-them", "how-to-identify-inflection-points-using-the-second-derivative"],
+    articles: ["how-to-find-the-derivative-of-a-function", "how-to-find-critical-points-and-classify-them", "how-to-identify-inflection-points-using-the-second-derivative", "how-to-find-a-taylor-polynomial"],
     guide: { href: "/guides/derivative-rules", label: "Derivative rules explained with examples" },
   },
 
@@ -402,7 +402,7 @@ const coreCalculators: Record<string, CalculatorPage> = {
       { q: "Is L'Hôpital's rule always the best method?", a: "No. It only applies to 0/0 and ∞/∞ forms, and factoring or simplifying is often faster and clearer. The calculator tries substitution and factoring first." },
     ],
     related: ["derivative-calculator", "integral-calculator", "taylor-series-calculator"],
-    articles: ["lhopitals-rule-explained-with-examples", "squeeze-theorem-explained-with-examples", "how-to-find-the-derivative-of-a-function"],
+    articles: ["lhopitals-rule-explained-with-examples", "squeeze-theorem-explained-with-examples", "how-to-find-a-taylor-polynomial", "how-to-find-the-derivative-of-a-function"],
   },
 
   "taylor-series-calculator": {
@@ -501,7 +501,7 @@ const coreCalculators: Record<string, CalculatorPage> = {
       { q: "Why can't I center ln(x) at 0?", a: "ln(x) is undefined at 0, so it has no derivatives there and no Taylor polynomial. Use a = 1, or expand ln(1 + x) about 0 instead." },
     ],
     related: ["derivative-calculator", "limit-calculator", "integral-calculator"],
-    articles: ["how-to-find-the-derivative-of-a-function"],
+    articles: ["how-to-find-a-taylor-polynomial", "how-to-find-the-derivative-of-a-function"],
   },
 
   "critical-points-calculator": {

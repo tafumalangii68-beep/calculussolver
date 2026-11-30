@@ -11,6 +11,26 @@ const squeezeWiggle = Array.from({ length: 229 }, (_, i) => {
   return `${i ? "L" : "M"}${x} ${y.toFixed(1)}`;
 }).join(" ");
 
+/** Taylor cover: sin u and its Maclaurin polynomials of degree 1, 3 and 5, clipped to the cover. */
+const taylorPath = (f: (u: number) => number) => {
+  let d = "";
+  let pen = false;
+  for (let i = 0; i <= 120; i++) {
+    const x = 60 + i * 4;
+    const y = 170 - 95 * f((x - 300) / 62);
+    const inside = y >= 20 && y <= 320;
+    if (inside) d += `${pen ? "L" : "M"}${x} ${y.toFixed(1)} `;
+    pen = inside;
+  }
+  return d.trim();
+};
+const taylorCurves = {
+  sin: taylorPath(Math.sin),
+  t1: taylorPath((u) => u),
+  t3: taylorPath((u) => u - u ** 3 / 6),
+  t5: taylorPath((u) => u - u ** 3 / 6 + u ** 5 / 120),
+};
+
 function Motif({ slug, id }: { slug: string; id: (name: string) => string }) {
   switch (slug) {
     case "derivative-rules":
@@ -117,6 +137,25 @@ function Motif({ slug, id }: { slug: string; id: (name: string) => string }) {
           <text x="560" y="320" textAnchor="end" fill="#ffffff" fontSize="24" style={math}>
             {"f′(x) = 0"}
           </text>
+        </g>
+      );
+    case "how-to-find-a-taylor-polynomial":
+      // sin x with its degree 1, 3 and 5 Maclaurin polynomials hugging it near the center.
+      return (
+        <g>
+          <path d="M60 170 H540 M300 20 V320" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="2" />
+          <g fill="none" strokeWidth="3" strokeDasharray="7 6" strokeLinecap="round">
+            <path d={taylorCurves.t1} stroke="#fbbf6a" strokeOpacity="0.75" />
+            <path d={taylorCurves.t3} stroke="#3fd1c1" strokeOpacity="0.85" />
+            <path d={taylorCurves.t5} stroke="#ffffff" strokeOpacity="0.7" />
+          </g>
+          <path d={taylorCurves.sin} fill="none" stroke="#c4a8ff" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="300" cy="170" r="9" fill="#ffffff" stroke="#7438f5" strokeWidth="4" />
+          <g fontSize="22" style={math}>
+            <text x="460" y="250" fill="#c4a8ff">sin x</text>
+            <text x="312" y="200" fill="#ffffff">a</text>
+            <text x="70" y="50" fill="#3fd1c1">{"Tₙ(x)"}</text>
+          </g>
         </g>
       );
     case "how-to-find-the-average-value-of-a-function-on-an-interval":

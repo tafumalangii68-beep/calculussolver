@@ -183,6 +183,11 @@ export const posts: Guide[] = [
             text: "For the full method, including the first derivative test and what to do when f″(c) = 0, read",
             link: { href: "/blog/how-to-find-critical-points-and-classify-them", label: "How to Find Critical Points and Classify Them" },
           },
+          {
+            type: "p",
+            text: "Higher derivatives at a single point are also what build a polynomial approximation of a function. See",
+            link: { href: "/blog/how-to-find-a-taylor-polynomial", label: "How to Find a Taylor Polynomial" },
+          },
         ],
       },
       {
@@ -926,6 +931,11 @@ export const posts: Guide[] = [
           {
             type: "p",
             text: "The rule can also go round in circles. For x/√(x² + 1) as x → ∞, each application flips the fraction to √(x² + 1)/x and back again. Dividing the numerator and denominator by x gives the answer 1 immediately. When derivatives get more complicated instead of simpler, switch methods.",
+          },
+          {
+            type: "p",
+            text: "For 0/0 limits at a point, another alternative is to replace the top and bottom by their Taylor polynomials. For example, sin x − x ≈ −x³/6 near 0, so (sin x − x)/x³ → −1/6 without differentiating three times. Learn how in",
+            link: { href: "/blog/how-to-find-a-taylor-polynomial", label: "How to Find a Taylor Polynomial" },
           },
         ],
       },
@@ -1837,6 +1847,268 @@ export const posts: Guide[] = [
       },
     ],
     calculator: { href: "/average-value-of-a-function-calculator", label: "Find the average value and the point c with the Average Value Calculator" },
+  },
+  {
+    slug: "how-to-find-a-taylor-polynomial",
+    titleClass: "text-blog-taylor",
+    image: { src: "/images/blog-taylor-polynomial.webp", alt: "A smooth curve and a dashed Taylor polynomial that lie almost on top of each other inside a circle around the center point, then drift apart outside it", width: 1536, height: 1024, caption: "Near the center, the Taylor polynomial is almost indistinguishable from the function. Further away, the two drift apart." },
+    published: "2026-11-30",
+    title: "How to Find a Taylor Polynomial (Maclaurin Examples Included)",
+    metaTitle: "How to Find a Taylor Polynomial (With Maclaurin Examples)",
+    description:
+      "Learn how to find a Taylor polynomial step by step: the formula, why it works, Maclaurin polynomials for eˣ, sin x and ln(1 + x), choosing the center, the error bound, and seven worked examples.",
+    intro:
+      "Calculators and computers cannot evaluate eˣ, sin x or √x directly. They only add and multiply. A Taylor polynomial is how a complicated function is replaced by a simple polynomial that behaves almost the same near a chosen point. This guide shows the Taylor polynomial formula, why it works, how to build one step by step, and how a Maclaurin polynomial is just the special case centered at 0. Seven worked examples follow, from eˣ and sin x to approximating √4.1 by hand.",
+    sections: [
+      {
+        id: "formula",
+        heading: "The Taylor polynomial formula",
+        blocks: [
+          { type: "p", text: "The Taylor polynomial of degree n of a function f, centered at x = a, is:" },
+          { type: "math", latex: t`T_{n}(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^{k}` },
+          { type: "p", text: "Written out term by term:" },
+          { type: "math", latex: t`T_{n}(x) = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^{2} + \frac{f'''(a)}{3!}(x - a)^{3} + \cdots + \frac{f^{(n)}(a)}{n!}(x - a)^{n}` },
+          {
+            type: "p",
+            text: "Each term uses one more derivative of f, evaluated at the center a, divided by a factorial. The number a is called the center, and n is the degree (or order) of the polynomial.",
+          },
+        ],
+      },
+      {
+        id: "why",
+        heading: "Why the formula works",
+        blocks: [
+          {
+            type: "p",
+            text: "The idea is to build a polynomial that copies f at x = a as closely as possible: same value, same slope, same bending, and so on. T_n is the only polynomial of degree n whose first n derivatives at a match those of f:",
+          },
+          { type: "math", latex: t`T_{n}(a) = f(a),\quad T_{n}'(a) = f'(a),\quad T_{n}''(a) = f''(a),\quad \ldots,\quad T_{n}^{(n)}(a) = f^{(n)}(a)` },
+          {
+            type: "p",
+            text: "The factorials come from differentiating. The k-th derivative of (x − a)ᵏ is k!, so the coefficient must be f⁽ᵏ⁾(a)/k! for the k-th derivative to come out as f⁽ᵏ⁾(a). Notice that T₁ is exactly the tangent line: a Taylor polynomial is a tangent line that keeps improving as you add more derivatives.",
+          },
+          {
+            type: "figure",
+            image: { src: "/images/blog-taylor-tangent.webp", alt: "An exponential curve with a tangent line and two dashed higher-degree approximations starting at the same marked point, each bending closer to the curve", width: 1536, height: 1024, caption: "The tangent line (T₁) is the first approximation. Each extra term bends the polynomial closer to the curve." },
+          },
+        ],
+      },
+      {
+        id: "maclaurin",
+        heading: "Maclaurin polynomials: the case a = 0",
+        blocks: [
+          { type: "p", text: "A Maclaurin polynomial is simply a Taylor polynomial centered at 0. The powers of (x − a) become plain powers of x:" },
+          { type: "math", latex: t`M_{n}(x) = f(0) + f'(0)\,x + \frac{f''(0)}{2!}x^{2} + \cdots + \frac{f^{(n)}(0)}{n!}x^{n}` },
+          { type: "p", text: "A few Maclaurin polynomials are used so often that they are worth knowing by heart:" },
+          {
+            type: "list",
+            items: [
+              "eˣ ≈ 1 + x + x²/2! + x³/3! + ⋯ + xⁿ/n!",
+              "sin x ≈ x − x³/3! + x⁵/5! − ⋯ (odd powers only)",
+              "cos x ≈ 1 − x²/2! + x⁴/4! − ⋯ (even powers only)",
+              "ln(1 + x) ≈ x − x²/2 + x³/3 − x⁴/4 + ⋯",
+              "1/(1 − x) ≈ 1 + x + x² + x³ + ⋯ + xⁿ",
+            ],
+          },
+          {
+            type: "p",
+            text: "Odd functions such as sin x have only odd powers, and even functions such as cos x have only even powers, because every other derivative is zero at 0.",
+          },
+          {
+            type: "figure",
+            image: { src: "/images/blog-taylor-sine.webp", alt: "A sine-shaped curve with several dashed polynomial approximations that all pass through the marked center point on the axis", width: 1536, height: 1024, caption: "Every Maclaurin polynomial passes through the center point and matches the curve's slope there; the higher the degree, the longer it follows the curve." },
+          },
+        ],
+      },
+      {
+        id: "method",
+        heading: "How to find a Taylor polynomial, step by step",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Step 1: Identify f, the center a and the degree n you need.",
+              "Step 2: Find the derivatives f′, f″, …, f⁽ⁿ⁾. Look for a pattern; it often saves work.",
+              "Step 3: Evaluate f and each derivative at x = a.",
+              "Step 4: Divide the k-th value by k! to get the coefficient of (x − a)ᵏ.",
+              "Step 5: Write T_n(x) as the sum of the terms, keeping the powers of (x − a) unexpanded.",
+              "Step 6: Sense check. T_n(a) must equal f(a), and T₁ must be the tangent line at a.",
+            ],
+          },
+          {
+            type: "p",
+            text: "A table with columns k, f⁽ᵏ⁾(x), f⁽ᵏ⁾(a) and f⁽ᵏ⁾(a)/k! keeps the work organised. The calculator builds exactly that table for any function and center; to check your own working, use",
+            link: { href: "/taylor-series-calculator", label: "the Taylor series calculator" },
+          },
+        ],
+      },
+      {
+        id: "center",
+        heading: "Choosing the center",
+        blocks: [
+          {
+            type: "p",
+            text: "A Taylor polynomial is most accurate near its center and usually gets worse as you move away. So pick a center close to the x-values you care about, where f and its derivatives are easy to evaluate exactly:",
+          },
+          {
+            type: "list",
+            items: [
+              "To estimate √4.1, center √x at a = 4, because √4 = 2 is known exactly.",
+              "To work with ln x, center at a = 1, because ln 1 = 0. (ln x cannot be centered at 0: it is undefined there.)",
+              "For eˣ, sin x and cos x near 0, use the Maclaurin polynomial.",
+            ],
+          },
+          {
+            type: "p",
+            text: "If f or one of its derivatives is undefined at a, there is no Taylor polynomial at that center, and you must choose another.",
+          },
+        ],
+      },
+      {
+        id: "error",
+        heading: "How accurate is a Taylor polynomial?",
+        blocks: [
+          {
+            type: "p",
+            text: "The error R_n(x) = f(x) − T_n(x) is called the remainder. Taylor's theorem gives a bound for it (the Lagrange error bound): if |f⁽ⁿ⁺¹⁾| ≤ M between a and x, then",
+          },
+          { type: "math", latex: t`\left|R_{n}(x)\right| \le \frac{M\,\left|x - a\right|^{n+1}}{(n + 1)!}` },
+          {
+            type: "p",
+            text: "Two things make the error small: x close to a, which makes |x − a|ⁿ⁺¹ tiny, and a higher degree n, because (n + 1)! grows very fast. For example, T₄ for eˣ at x = 0.1 is accurate to about 10⁻⁷.",
+          },
+        ],
+      },
+      {
+        id: "series",
+        heading: "Taylor polynomial vs Taylor series",
+        blocks: [
+          {
+            type: "p",
+            text: "A Taylor polynomial stops at degree n. A Taylor series keeps going forever: it is the limit of T_n as n → ∞. For eˣ, sin x and cos x the series equals the function for every x. For others, such as ln(1 + x) and 1/(1 − x), the series only converges on an interval (here −1 < x ≤ 1 and −1 < x < 1), and outside it adding more terms makes things worse, not better.",
+          },
+        ],
+      },
+      {
+        id: "mistakes",
+        heading: "Common mistakes to avoid",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Forgetting the factorials. The coefficient is f⁽ᵏ⁾(a)/k!, not f⁽ᵏ⁾(a).",
+              "Evaluating the derivatives at x instead of at a. The coefficients must be numbers.",
+              "Writing xᵏ instead of (x − a)ᵏ when the center is not 0.",
+              "Miscounting the degree. sin x has no x⁴ term, so T₃ and T₄ are the same polynomial x − x³/6.",
+              "Using the polynomial far from the center, where the error can be large.",
+              "Choosing a center where f is undefined, such as a = 0 for ln x or √x.",
+            ],
+          },
+        ],
+      },
+    ],
+    examples: [
+      {
+        title: "Maclaurin polynomial of eˣ",
+        problem: t`f(x) = e^{x},\ a = 0,\ n = 4`,
+        steps: [
+          { text: "Every derivative of eˣ is eˣ, and e⁰ = 1, so f⁽ᵏ⁾(0) = 1 for every k." },
+          { text: "Divide each by k!:", math: t`T_{4}(x) = 1 + x + \frac{x^{2}}{2} + \frac{x^{3}}{6} + \frac{x^{4}}{24}` },
+          { text: "At x = 1 this gives 1 + 1 + 0.5 + 0.1667 + 0.0417 ≈ 2.7083, already close to e ≈ 2.7183." },
+        ],
+        answer: t`T_{4}(x) = 1 + x + \frac{x^{2}}{2} + \frac{x^{3}}{6} + \frac{x^{4}}{24}`,
+        check: { operation: "taylor", expression: "e^x", point: "0", order: 4, expected: "1 + x + x^2/2 + x^3/6 + x^4/24" },
+      },
+      {
+        title: "Maclaurin polynomial of sin x",
+        problem: t`f(x) = \sin x,\ a = 0,\ n = 5`,
+        steps: [
+          { text: "The derivatives cycle: sin x, cos x, −sin x, −cos x, sin x, cos x. At 0 they are 0, 1, 0, −1, 0, 1." },
+          { text: "Only the odd terms survive:", math: t`T_{5}(x) = x - \frac{x^{3}}{3!} + \frac{x^{5}}{5!} = x - \frac{x^{3}}{6} + \frac{x^{5}}{120}` },
+          { text: "T₅(0.5) = 0.4794271, while sin 0.5 = 0.4794255: correct to six decimal places." },
+        ],
+        answer: t`T_{5}(x) = x - \frac{x^{3}}{6} + \frac{x^{5}}{120}`,
+        check: { operation: "taylor", expression: "sin(x)", point: "0", order: 5, expected: "x - x^3/6 + x^5/120" },
+      },
+      {
+        title: "Maclaurin polynomial of ln(1 + x)",
+        problem: t`f(x) = \ln(1 + x),\ a = 0,\ n = 4`,
+        steps: [
+          { text: "Differentiate:", math: t`f' = \frac{1}{1 + x},\quad f'' = -\frac{1}{(1 + x)^{2}},\quad f''' = \frac{2}{(1 + x)^{3}},\quad f^{(4)} = -\frac{6}{(1 + x)^{4}}` },
+          { text: "At 0: f(0) = 0, then 1, −1, 2, −6. Dividing by 1!, 2!, 3!, 4! gives 1, −1/2, 1/3, −1/4:", math: t`T_{4}(x) = x - \frac{x^{2}}{2} + \frac{x^{3}}{3} - \frac{x^{4}}{4}` },
+          { text: "T₄(0.1) = 0.0953083, close to ln 1.1 = 0.0953102." },
+        ],
+        answer: t`T_{4}(x) = x - \frac{x^{2}}{2} + \frac{x^{3}}{3} - \frac{x^{4}}{4}`,
+        check: { operation: "taylor", expression: "ln(1 + x)", point: "0", order: 4, expected: "x - x^2/2 + x^3/3 - x^4/4" },
+      },
+      {
+        title: "A shortcut by substitution: e²ˣ",
+        problem: t`f(x) = e^{2x},\ a = 0,\ n = 3`,
+        steps: [
+          { text: "Instead of differentiating, replace x by 2x in the Maclaurin polynomial of eˣ:", math: t`1 + (2x) + \frac{(2x)^{2}}{2} + \frac{(2x)^{3}}{6}` },
+          { text: "Simplify:", math: t`T_{3}(x) = 1 + 2x + 2x^{2} + \frac{4x^{3}}{3}` },
+          { text: "Check with derivatives: f⁽ᵏ⁾(0) = 2ᵏ, so the x³ coefficient is 8/3! = 4/3. Same answer." },
+        ],
+        answer: t`T_{3}(x) = 1 + 2x + 2x^{2} + \frac{4}{3}x^{3}`,
+        check: { operation: "taylor", expression: "e^(2x)", point: "0", order: 3, expected: "1 + 2x + 2x^2 + 4x^3/3" },
+      },
+      {
+        title: "Estimating √4.1 with a Taylor polynomial",
+        problem: t`f(x) = \sqrt{x},\ a = 4,\ n = 2`,
+        steps: [
+          { text: "Center at 4, where √4 = 2 is exact:", math: t`f(4) = 2,\quad f'(x) = \frac{1}{2\sqrt{x}} \Rightarrow f'(4) = \frac{1}{4},\quad f''(x) = -\frac{1}{4x^{3/2}} \Rightarrow f''(4) = -\frac{1}{32}` },
+          { text: "Divide f″(4) by 2! to get −1/64:", math: t`T_{2}(x) = 2 + \frac{x - 4}{4} - \frac{(x - 4)^{2}}{64}` },
+          { text: "At x = 4.1: 2 + 0.025 − 0.00015625 = 2.02484375. The true value is √4.1 = 2.0248457, so the error is about 2 × 10⁻⁶." },
+        ],
+        answer: t`T_{2}(x) = 2 + \frac{x - 4}{4} - \frac{(x - 4)^{2}}{64},\quad \sqrt{4.1} \approx 2.024844`,
+        check: { operation: "taylor", expression: "sqrt(x)", point: "4", order: 2, expected: "2 + (x - 4)/4 - (x - 4)^2/64" },
+      },
+      {
+        title: "sin x centered at π/2",
+        problem: t`f(x) = \sin x,\ a = \tfrac{\pi}{2},\ n = 4`,
+        steps: [
+          { text: "At π/2 the derivatives sin, cos, −sin, −cos, sin take the values 1, 0, −1, 0, 1." },
+          { text: "Only the even terms survive, now in powers of (x − π/2):", math: t`T_{4}(x) = 1 - \frac{\left(x - \frac{\pi}{2}\right)^{2}}{2} + \frac{\left(x - \frac{\pi}{2}\right)^{4}}{24}` },
+          { text: "This is the Maclaurin polynomial of cos, shifted, because sin x = cos(x − π/2)." },
+        ],
+        answer: t`T_{4}(x) = 1 - \frac{1}{2}\left(x - \tfrac{\pi}{2}\right)^{2} + \frac{1}{24}\left(x - \tfrac{\pi}{2}\right)^{4}`,
+        check: { operation: "taylor", expression: "sin(x)", point: "pi/2", order: 4, expected: "1 - (x - pi/2)^2/2 + (x - pi/2)^4/24" },
+      },
+      {
+        title: "Re-centering a polynomial",
+        problem: t`f(x) = x^{3} - 2x + 1,\ a = 1,\ n = 3`,
+        steps: [
+          { text: "Evaluate at 1:", math: t`f(1) = 0,\quad f'(1) = 3(1)^{2} - 2 = 1,\quad f''(1) = 6(1) = 6,\quad f'''(1) = 6` },
+          { text: "Divide by 0!, 1!, 2!, 3!:", math: t`T_{3}(x) = (x - 1) + 3(x - 1)^{2} + (x - 1)^{3}` },
+          { text: "For a cubic, T₃ is not an approximation: it is the same polynomial, rewritten in powers of (x − 1). Expanding it gives back x³ − 2x + 1." },
+        ],
+        answer: t`T_{3}(x) = (x - 1) + 3(x - 1)^{2} + (x - 1)^{3}`,
+        check: { operation: "taylor", expression: "x^3 - 2x + 1", point: "1", order: 3, expected: "(x - 1) + 3(x - 1)^2 + (x - 1)^3" },
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the formula for a Taylor polynomial?",
+        a: "T_n(x) = Σ f⁽ᵏ⁾(a)/k! · (x − a)ᵏ for k = 0 to n: the value and the first n derivatives of f at the center a, each divided by k!.",
+      },
+      {
+        q: "What is the difference between a Taylor and a Maclaurin polynomial?",
+        a: "None, except the center. A Maclaurin polynomial is a Taylor polynomial centered at a = 0, so it uses powers of x instead of powers of (x − a).",
+      },
+      {
+        q: "What is the difference between a Taylor polynomial and a Taylor series?",
+        a: "A Taylor polynomial stops at a finite degree n and is an approximation. A Taylor series is the infinite sum, the limit as n → ∞, and may equal the function on an interval.",
+      },
+      {
+        q: "Is the first-degree Taylor polynomial the tangent line?",
+        a: "Yes. T₁(x) = f(a) + f′(a)(x − a) is exactly the equation of the tangent line at x = a. T₂ adds curvature, T₃ adds more, and so on.",
+      },
+      {
+        q: "How do I know how many terms I need?",
+        a: "Use the Lagrange error bound |Rₙ(x)| ≤ M|x − a|ⁿ⁺¹/(n + 1)!, where M bounds |f⁽ⁿ⁺¹⁾| between a and x, and increase n until the bound is smaller than the accuracy you need.",
+      },
+    ],
+    calculator: { href: "/taylor-series-calculator", label: "Build any Taylor polynomial step by step with the Taylor Series Calculator" },
   },
 ];
 
