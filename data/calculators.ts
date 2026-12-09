@@ -402,7 +402,7 @@ const coreCalculators: Record<string, CalculatorPage> = {
       { q: "Is L'Hôpital's rule always the best method?", a: "No. It only applies to 0/0 and ∞/∞ forms, and factoring or simplifying is often faster and clearer. The calculator tries substitution and factoring first." },
     ],
     related: ["derivative-calculator", "integral-calculator", "taylor-series-calculator"],
-    articles: ["lhopitals-rule-explained-with-examples", "squeeze-theorem-explained-with-examples", "how-to-find-a-taylor-polynomial", "how-to-find-the-derivative-of-a-function"],
+    articles: ["how-to-find-limits-at-infinity-and-horizontal-asymptotes", "lhopitals-rule-explained-with-examples", "squeeze-theorem-explained-with-examples", "how-to-find-a-taylor-polynomial", "how-to-find-the-derivative-of-a-function"],
   },
 
   "taylor-series-calculator": {
@@ -605,7 +605,7 @@ const coreCalculators: Record<string, CalculatorPage> = {
       { q: "Can I change where the calculator searches?", a: "Yes. Edit the “Search from” and “Search to” boxes. Narrow intervals give the numerical search more precision; wide ones help when you don't know where the points are." },
     ],
     related: ["derivative-calculator", "limit-calculator", "taylor-series-calculator"],
-    articles: ["how-to-find-critical-points-and-classify-them", "how-to-identify-inflection-points-using-the-second-derivative", "how-to-find-the-derivative-of-a-function"],
+    articles: ["how-to-find-critical-points-and-classify-them", "how-to-identify-inflection-points-using-the-second-derivative", "how-to-find-limits-at-infinity-and-horizontal-asymptotes", "how-to-find-the-derivative-of-a-function"],
     guide: { href: "/guides/derivative-rules", label: "Derivative rules refresher" },
   },
 };

@@ -81,6 +81,15 @@ export const articleMeta: Record<string, ArticleMeta> = {
       { after: "mvt", kind: "tip", text: "To find c, solve f(c) = f_avg and keep only the solutions that lie in [a, b]." },
     ],
   },
+  "how-to-find-limits-at-infinity-and-horizontal-asymptotes": {
+    category: "Limits",
+    related: ["limit-calculator", "derivative-calculator", "critical-points-calculator"],
+    callouts: [
+      { after: "asymptote", kind: "tip", text: "Always compute two limits, at ∞ and at −∞. A function can have a different horizontal asymptote on each side." },
+      { after: "rational", kind: "tip", text: "“Bottom heavy → 0, balanced → ratio, top heavy → no horizontal asymptote.” Then check the signs of the leading terms." },
+      { after: "roots", kind: "note", text: "√(x²) = |x|. As x → −∞ that is −x, which is where most sign errors at negative infinity come from." },
+    ],
+  },
   "how-to-find-a-taylor-polynomial": {
     category: "Series",
     related: ["taylor-series-calculator", "derivative-calculator", "second-derivative-calculator", "limit-calculator"],

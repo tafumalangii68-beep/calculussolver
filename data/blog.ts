@@ -490,6 +490,11 @@ export const posts: Guide[] = [
             type: "p",
             text: "For example, take f(x) = x³ − 3x on [0, 3]. Here f′(x) = 3x² − 3 = 3(x − 1)(x + 1), and only x = 1 lies in the interval. Comparing f(0) = 0, f(1) = −2 and f(3) = 18, the absolute minimum is −2 at x = 1 and the absolute maximum is 18 at the endpoint x = 3. Note that the maximum is at an endpoint, not a critical point.",
           },
+          {
+            type: "p",
+            text: "On an unbounded interval such as (−∞, ∞) there are no endpoints to check. Instead, compare the critical values with the function's behaviour as x → ±∞, which you find with limits at infinity. See",
+            link: { href: "/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes", label: "How to Find Limits at Infinity and Horizontal Asymptotes" },
+          },
         ],
       },
       {
@@ -629,7 +634,8 @@ export const posts: Guide[] = [
           },
           {
             type: "p",
-            text: "The theorem works the same way for one-sided limits (x → a⁺ or x → a⁻) and for limits at infinity (x → ∞ or x → −∞). In each case the inequality only needs to hold on the side, or far enough out, that the limit looks at.",
+            text: "The theorem works the same way for one-sided limits (x → a⁺ or x → a⁻) and for limits at infinity (x → ∞ or x → −∞). In each case the inequality only needs to hold on the side, or far enough out, that the limit looks at. For the usual algebraic methods at infinity, see",
+            link: { href: "/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes", label: "How to Find Limits at Infinity and Horizontal Asymptotes" },
           },
         ],
       },
@@ -930,7 +936,8 @@ export const posts: Guide[] = [
           },
           {
             type: "p",
-            text: "The rule can also go round in circles. For x/√(x² + 1) as x → ∞, each application flips the fraction to √(x² + 1)/x and back again. Dividing the numerator and denominator by x gives the answer 1 immediately. When derivatives get more complicated instead of simpler, switch methods.",
+            text: "The rule can also go round in circles. For x/√(x² + 1) as x → ∞, each application flips the fraction to √(x² + 1)/x and back again. Dividing the numerator and denominator by x gives the answer 1 immediately. When derivatives get more complicated instead of simpler, switch methods. The divide-by-the-highest-power method is explained in",
+            link: { href: "/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes", label: "How to Find Limits at Infinity and Horizontal Asymptotes" },
           },
           {
             type: "p",
@@ -1438,7 +1445,8 @@ export const posts: Guide[] = [
           },
           {
             type: "p",
-            text: "Points where f itself is undefined can never be inflection points. For f(x) = 1/x, f″(x) = 2/x³ changes sign at 0, but x = 0 is not in the domain. The concavity changes across the vertical asymptote, not at a point on the graph.",
+            text: "Points where f itself is undefined can never be inflection points. For f(x) = 1/x, f″(x) = 2/x³ changes sign at 0, but x = 0 is not in the domain. The concavity changes across the vertical asymptote, not at a point on the graph. To find a graph's horizontal asymptotes as well, read",
+            link: { href: "/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes", label: "How to Find Limits at Infinity and Horizontal Asymptotes" },
           },
         ],
       },
@@ -2109,6 +2117,297 @@ export const posts: Guide[] = [
       },
     ],
     calculator: { href: "/taylor-series-calculator", label: "Build any Taylor polynomial step by step with the Taylor Series Calculator" },
+  },
+  {
+    slug: "how-to-find-limits-at-infinity-and-horizontal-asymptotes",
+    titleClass: "text-blog-asymptote",
+    image: { src: "/images/blog-limits-at-infinity.webp", alt: "A curve that falls from the upper left, dips below a dashed horizontal line, then levels off and approaches the line from below on the right", width: 1536, height: 1024, caption: "As x → ∞ the curve levels off towards the dashed line: a horizontal asymptote. Its height is the limit at infinity." },
+    published: "2026-12-09",
+    title: "How to Find Limits at Infinity and Horizontal Asymptotes",
+    metaTitle: "How to Find Limits at Infinity and Horizontal Asymptotes",
+    description:
+      "Learn how to find limits at infinity step by step: the degree rules for rational functions, dividing by the highest power, square roots, exponentials, ∞ − ∞ forms, slant asymptotes, and eight worked examples.",
+    intro:
+      "What happens to a function when x gets very large, or very negative? Often the graph levels off and flattens towards a horizontal line: a horizontal asymptote. Finding it means finding a limit at infinity. This guide shows what limits at infinity mean, the quick degree rules for rational functions, the divide-by-the-highest-power method that explains them, and how to handle square roots, exponentials and ∞ − ∞ forms. Eight worked examples follow.",
+    sections: [
+      {
+        id: "meaning",
+        heading: "What is a limit at infinity?",
+        blocks: [
+          { type: "p", text: "The limit of f(x) as x → ∞ is L if f(x) gets as close to L as you like once x is large enough:" },
+          { type: "math", latex: t`\lim_{x \to \infty} f(x) = L \quad\text{or}\quad \lim_{x \to -\infty} f(x) = L` },
+          {
+            type: "p",
+            text: "∞ is not a number you substitute. x → ∞ describes a process: x growing without bound. The question is whether f(x) settles towards one value while that happens.",
+          },
+          {
+            type: "p",
+            text: "There are three possible outcomes: f(x) approaches a finite number L, f(x) grows without bound (the limit is ∞ or −∞), or f(x) keeps changing without settling, as sin x does (the limit does not exist).",
+          },
+        ],
+      },
+      {
+        id: "asymptote",
+        heading: "Horizontal asymptotes",
+        blocks: [
+          { type: "p", text: "The line y = L is a horizontal asymptote of the graph of f if" },
+          { type: "math", latex: t`\lim_{x \to \infty} f(x) = L \quad\text{or}\quad \lim_{x \to -\infty} f(x) = L` },
+          {
+            type: "p",
+            text: "So finding horizontal asymptotes just means computing two limits, one at ∞ and one at −∞. A function can have no horizontal asymptote, one, or two different ones (one on each side), but never more than two.",
+          },
+          {
+            type: "p",
+            text: "Unlike a vertical asymptote, a graph can cross its horizontal asymptote. x/(x² + 1) crosses y = 0 at x = 0, and still approaches it at both ends. The asymptote only describes what happens far out.",
+          },
+          {
+            type: "figure",
+            image: { src: "/images/blog-asymptote-crossing.webp", alt: "A curve that crosses a dashed horizontal line twice before settling towards it from above on the right", width: 1536, height: 1024, caption: "A graph may cross its horizontal asymptote, here twice, and still approach it as x → ∞." },
+          },
+        ],
+      },
+      {
+        id: "basic-limits",
+        heading: "The basic limits everything is built on",
+        blocks: [
+          { type: "p", text: "Almost every limit at infinity reduces to these facts. For any positive power p and constant c:" },
+          { type: "math", latex: t`\lim_{x \to \pm\infty} \frac{c}{x^{p}} = 0,\qquad \lim_{x \to \infty} e^{-x} = 0,\qquad \lim_{x \to -\infty} e^{x} = 0` },
+          {
+            type: "p",
+            text: "A fixed number divided by something huge is close to 0. The goal of every method below is to rewrite the function so that it is built from pieces like these.",
+          },
+        ],
+      },
+      {
+        id: "rational",
+        heading: "Rational functions: compare the degrees",
+        blocks: [
+          { type: "p", text: "For a rational function P(x)/Q(x), only the highest power on top and on the bottom matters far out. Compare the degrees:" },
+          {
+            type: "table",
+            caption: "Limits of rational functions at infinity",
+            headers: ["Degrees", "Limit as x → ±∞", "Horizontal asymptote"],
+            rows: [
+              [t`\deg P < \deg Q`, t`0`, t`y = 0`],
+              [t`\deg P = \deg Q`, t`\dfrac{\text{leading coefficient of } P}{\text{leading coefficient of } Q}`, t`y = \dfrac{a}{b}`],
+              [t`\deg P > \deg Q`, t`\pm\infty`, t`\text{none}`],
+            ],
+          },
+          {
+            type: "p",
+            text: "The rule is quick, but always look at the signs of the leading terms, especially at −∞, where odd powers are negative. These rules are a shortcut for the method in the next section, which works even when the rules do not apply.",
+          },
+        ],
+      },
+      {
+        id: "method",
+        heading: "How to find a limit at infinity, step by step",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Step 1: Find the highest power of x in the denominator.",
+              "Step 2: Divide every term in the numerator and the denominator by that power.",
+              "Step 3: Use c/xᵖ → 0 to send every small term to 0.",
+              "Step 4: Read off the limit from what is left. If it is a nonzero number over 0, the limit is ±∞.",
+              "Step 5: For a horizontal asymptote, repeat as x → −∞. With square roots or exponentials, the answer can differ.",
+            ],
+          },
+          { type: "p", text: "For example, dividing by x²:" },
+          { type: "math", latex: t`\lim_{x \to \infty} \frac{3x^{2} - 5x + 1}{2x^{2} + 7} = \lim_{x \to \infty} \frac{3 - \frac{5}{x} + \frac{1}{x^{2}}}{2 + \frac{7}{x^{2}}} = \frac{3 - 0 + 0}{2 + 0} = \frac{3}{2}` },
+          {
+            type: "p",
+            text: "To check your own working, or to see every step for a harder limit, use",
+            link: { href: "/limit-calculator", label: "the limit calculator" },
+          },
+        ],
+      },
+      {
+        id: "roots",
+        heading: "Square roots: why ∞ and −∞ can differ",
+        blocks: [
+          {
+            type: "p",
+            text: "With a square root, divide by the highest power inside the root too, but remember that √(x²) = |x|, not x:",
+          },
+          { type: "math", latex: t`\sqrt{x^{2} + 1} = |x|\sqrt{1 + \frac{1}{x^{2}}},\qquad |x| = \begin{cases} x, & x \to \infty \\ -x, & x \to -\infty \end{cases}` },
+          {
+            type: "p",
+            text: "That sign is why a function such as (2x − 1)/√(x² + 1) has two horizontal asymptotes, y = 2 on the right and y = −2 on the left.",
+          },
+        ],
+      },
+      {
+        id: "other-forms",
+        heading: "Exponentials, arctan and ∞ − ∞",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Exponentials: eˣ → ∞ as x → ∞ but eˣ → 0 as x → −∞, so eˣ has the asymptote y = 0 on the left only.",
+              "Inverse tangent: arctan x → π/2 as x → ∞ and → −π/2 as x → −∞, giving two horizontal asymptotes.",
+              "∞ − ∞: a difference such as √(x² + x) − x is indeterminate. Multiply by the conjugate to turn it into a fraction, then divide by the highest power.",
+              "Growth rates: as x → ∞, ln x grows slower than any power xᵖ, and any power grows slower than eˣ. So ln(x)/x → 0 and x²/eˣ → 0.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Growth-rate limits such as x²/eˣ are ∞/∞ forms, and are often easiest with",
+            link: { href: "/blog/lhopitals-rule-explained-with-examples", label: "L'Hôpital's rule" },
+          },
+          {
+            type: "p",
+            text: "When a function oscillates, such as sin(x)/x, the algebra does not help. Trap it between two simpler functions instead, using",
+            link: { href: "/blog/squeeze-theorem-explained-with-examples", label: "the squeeze theorem" },
+          },
+        ],
+      },
+      {
+        id: "slant",
+        heading: "Slant asymptotes",
+        blocks: [
+          {
+            type: "p",
+            text: "If the top of a rational function has degree exactly one more than the bottom, there is no horizontal asymptote, but the graph approaches a slanted line y = mx + b. Find it with polynomial long division:",
+          },
+          { type: "math", latex: t`\frac{x^{2} + 1}{x - 1} = x + 1 + \frac{2}{x - 1}` },
+          {
+            type: "p",
+            text: "The remainder 2/(x − 1) → 0 as x → ±∞, so the graph approaches the line y = x + 1. In limit form, f(x) − (x + 1) → 0.",
+          },
+          {
+            type: "figure",
+            image: { src: "/images/blog-slant-asymptote.webp", alt: "A rational function with two branches separated by a dashed vertical asymptote, both hugging a dashed diagonal line at the far ends", width: 1536, height: 1024, caption: "A slant asymptote: far out, both branches hug the diagonal line, while the dashed vertical line marks where the denominator is zero." },
+          },
+        ],
+      },
+      {
+        id: "mistakes",
+        heading: "Common mistakes to avoid",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Substituting ∞ as if it were a number. Expressions like ∞/∞ and ∞ − ∞ have no fixed value: they need rewriting.",
+              "Forgetting to check x → −∞. Square roots, exponentials and arctan often have a different limit on the left.",
+              "Writing √(x²) = x for negative x. It is |x|, which equals −x as x → −∞.",
+              "Using the leading coefficients when the degrees are different. The ratio rule only applies when the degrees are equal.",
+              "Thinking a graph can never cross its horizontal asymptote. It can, any number of times; the asymptote only describes the far ends.",
+              "Saying ∞ − ∞ = 0. √(x² + x) − x tends to 1/2, not 0.",
+            ],
+          },
+        ],
+      },
+    ],
+    examples: [
+      {
+        title: "Equal degrees",
+        problem: t`\lim_{x \to \infty} \frac{3x^{2} - 5x + 1}{2x^{2} + 7}`,
+        steps: [
+          { text: "Both top and bottom have degree 2. Divide every term by x²:", math: t`\frac{3 - \frac{5}{x} + \frac{1}{x^{2}}}{2 + \frac{7}{x^{2}}}` },
+          { text: "The small terms go to 0, leaving the ratio of the leading coefficients, 3/2." },
+          { text: "Since the same happens at −∞, the graph has the horizontal asymptote y = 3/2 on both sides." },
+        ],
+        answer: t`\frac{3}{2}`,
+        check: { operation: "limit", expression: "(3x^2 - 5x + 1)/(2x^2 + 7)", point: "inf", expected: "3/2" },
+      },
+      {
+        title: "Bottom-heavy: the limit is 0",
+        problem: t`\lim_{x \to \infty} \frac{4x + 1}{x^{2} - 3}`,
+        steps: [
+          { text: "The denominator has the higher degree. Divide by x²:", math: t`\frac{\frac{4}{x} + \frac{1}{x^{2}}}{1 - \frac{3}{x^{2}}} \to \frac{0}{1} = 0` },
+          { text: "The horizontal asymptote is y = 0, the x-axis." },
+        ],
+        answer: t`0`,
+        check: { operation: "limit", expression: "(4x + 1)/(x^2 - 3)", point: "inf", expected: "0" },
+      },
+      {
+        title: "Watch the order and the signs",
+        problem: t`\lim_{x \to \infty} \frac{6x^{2} + x}{3 - 2x^{2}}`,
+        steps: [
+          { text: "The leading term of the bottom is −2x², even though it is written last." },
+          { text: "Divide by x²:", math: t`\frac{6 + \frac{1}{x}}{\frac{3}{x^{2}} - 2} \to \frac{6}{-2} = -3` },
+        ],
+        answer: t`-3`,
+        check: { operation: "limit", expression: "(6x^2 + x)/(3 - 2x^2)", point: "inf", expected: "-3" },
+      },
+      {
+        title: "A square root at −∞",
+        problem: t`\lim_{x \to -\infty} \frac{2x - 1}{\sqrt{x^{2} + 1}}`,
+        steps: [
+          { text: "For x < 0, √(x² + 1) = |x|√(1 + 1/x²) = −x√(1 + 1/x²)." },
+          { text: "Divide the top and the bottom by x. Because x is negative, the root divided by x is −√(1 + 1/x²):", math: t`\frac{2 - \frac{1}{x}}{-\sqrt{1 + \frac{1}{x^{2}}}} \to \frac{2}{-1} = -2` },
+          { text: "As x → ∞ the same steps give +2, so this graph has two horizontal asymptotes: y = 2 on the right and y = −2 on the left." },
+        ],
+        answer: t`-2`,
+        check: { operation: "limit", expression: "(2x - 1)/sqrt(x^2 + 1)", point: "-inf", expected: "-2" },
+      },
+      {
+        title: "An ∞ − ∞ form: use the conjugate",
+        problem: t`\lim_{x \to \infty} \left(\sqrt{x^{2} + x} - x\right)`,
+        steps: [
+          { text: "Multiply and divide by the conjugate √(x² + x) + x:", math: t`\frac{(x^{2} + x) - x^{2}}{\sqrt{x^{2} + x} + x} = \frac{x}{\sqrt{x^{2} + x} + x}` },
+          { text: "Divide top and bottom by x (positive here):", math: t`\frac{1}{\sqrt{1 + \frac{1}{x}} + 1} \to \frac{1}{1 + 1} = \frac{1}{2}` },
+          { text: "Not 0: the two huge terms differ by an amount that settles at 1/2." },
+        ],
+        answer: t`\frac{1}{2}`,
+        check: { operation: "limit", expression: "sqrt(x^2 + x) - x", point: "inf", expected: "1/2" },
+      },
+      {
+        title: "Exponential decay",
+        problem: t`\lim_{x \to \infty} e^{-x}`,
+        steps: [
+          { text: "e^(−x) = 1/eˣ, and eˣ grows without bound, so 1/eˣ → 0." },
+          { text: "As x → −∞, e^(−x) grows without bound instead. So y = 0 is a horizontal asymptote on the right only." },
+        ],
+        answer: t`0`,
+        check: { operation: "limit", expression: "e^(-x)", point: "inf", expected: "0" },
+      },
+      {
+        title: "Inverse tangent: two asymptotes",
+        problem: t`\lim_{x \to \infty} \arctan x`,
+        steps: [
+          { text: "tan θ grows without bound as θ approaches π/2 from below, so its inverse approaches π/2 as x → ∞." },
+          { text: "By symmetry, arctan x → −π/2 as x → −∞. The graph has the asymptotes y = π/2 and y = −π/2." },
+        ],
+        answer: t`\frac{\pi}{2}`,
+        check: { operation: "limit", expression: "atan(x)", point: "inf", expected: "pi/2" },
+      },
+      {
+        title: "A slant asymptote",
+        problem: t`f(x) = \frac{x^{2} + 1}{x - 1}`,
+        steps: [
+          { text: "The top has degree one more than the bottom, so f(x) → ∞ and there is no horizontal asymptote." },
+          { text: "Long division gives x + 1 with remainder 2:", math: t`f(x) = x + 1 + \frac{2}{x - 1}` },
+          { text: "The gap between f and the line y = x + 1 tends to 0:", math: t`\lim_{x \to \infty} \left[f(x) - (x + 1)\right] = \lim_{x \to \infty} \frac{2}{x - 1} = 0` },
+        ],
+        answer: t`\text{slant asymptote } y = x + 1`,
+        check: { operation: "limit", expression: "(x^2 + 1)/(x - 1) - (x + 1)", point: "inf", expected: "0" },
+      },
+    ],
+    faqs: [
+      {
+        q: "How do you find a horizontal asymptote?",
+        a: "Compute the limits of f(x) as x → ∞ and as x → −∞. Each finite answer L gives a horizontal asymptote y = L.",
+      },
+      {
+        q: "What is the shortcut for rational functions?",
+        a: "Compare degrees. Bottom higher: the limit is 0. Equal: the ratio of the leading coefficients. Top higher: the limit is ±∞ and there is no horizontal asymptote.",
+      },
+      {
+        q: "Can a function have two different horizontal asymptotes?",
+        a: "Yes, one at each end. (2x − 1)/√(x² + 1) approaches 2 on the right and −2 on the left, and arctan x approaches π/2 and −π/2.",
+      },
+      {
+        q: "Can a graph cross its horizontal asymptote?",
+        a: "Yes. A horizontal asymptote only describes what happens as x → ±∞. x/(x² + 1) crosses y = 0 at the origin and still approaches it at both ends.",
+      },
+      {
+        q: "What is the difference between a horizontal and a slant asymptote?",
+        a: "A horizontal asymptote is a flat line y = L. A slant asymptote is a tilted line y = mx + b, which appears for rational functions whose top has degree exactly one more than the bottom.",
+      },
+    ],
+    calculator: { href: "/limit-calculator", label: "Find any limit at infinity step by step with the Limit Calculator" },
   },
 ];
 

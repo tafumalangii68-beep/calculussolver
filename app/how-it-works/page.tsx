@@ -132,6 +132,8 @@ export default function HowItWorksPage() {
         <strong>Learn it:</strong> <Link href="/blog/lhopitals-rule-explained-with-examples">L&apos;Hôpital&apos;s rule</Link>
         {" · "}
         <Link href="/blog/squeeze-theorem-explained-with-examples">The squeeze theorem, with examples</Link>
+        {" · "}
+        <Link href="/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes">Limits at infinity and horizontal asymptotes</Link>
       </p>
 
       <h2>7. Taylor polynomials</h2>

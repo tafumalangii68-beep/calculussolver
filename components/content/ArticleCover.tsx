@@ -31,6 +31,14 @@ const taylorCurves = {
   t5: taylorPath((u) => u - u ** 3 / 6 + u ** 5 / 120),
 };
 
+/** Asymptote cover: y = 2u/√(u² + 1), levelling off towards y = 2 on the right and y = −2 on the left. */
+const asymptoteCurve = Array.from({ length: 121 }, (_, i) => {
+  const x = 60 + i * 4;
+  const u = (x - 300) / 45;
+  const y = 170 - 55 * ((2 * u) / Math.sqrt(u * u + 1));
+  return `${i ? "L" : "M"}${x} ${y.toFixed(1)}`;
+}).join(" ");
+
 function Motif({ slug, id }: { slug: string; id: (name: string) => string }) {
   switch (slug) {
     case "derivative-rules":
@@ -137,6 +145,21 @@ function Motif({ slug, id }: { slug: string; id: (name: string) => string }) {
           <text x="560" y="320" textAnchor="end" fill="#ffffff" fontSize="24" style={math}>
             {"f′(x) = 0"}
           </text>
+        </g>
+      );
+    case "how-to-find-limits-at-infinity-and-horizontal-asymptotes":
+      // A curve levelling off towards a different dashed horizontal asymptote at each end.
+      return (
+        <g>
+          <path d="M60 170 H540 M300 20 V320" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="2" />
+          <path d="M60 60 H540 M60 280 H540" stroke="#3fd1c1" strokeWidth="3" strokeDasharray="9 7" />
+          <path d={asymptoteCurve} fill="none" stroke="#c4a8ff" strokeWidth="5" strokeLinecap="round" />
+          <g fontSize="22" style={math}>
+            <text x="440" y="48" fill="#3fd1c1">y = 2</text>
+            <text x="70" y="310" fill="#3fd1c1">{"y = −2"}</text>
+            <text x="470" y="110" fill="#ffffff">{"x → ∞"}</text>
+            <text x="70" y="240" fill="#ffffff">{"x → −∞"}</text>
+          </g>
         </g>
       );
     case "how-to-find-a-taylor-polynomial":
