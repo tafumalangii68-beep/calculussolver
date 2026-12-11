@@ -86,8 +86,9 @@ export function Footer() {
         <div className="min-w-0 md:col-span-2 lg:col-span-1 lg:pr-8">
           <Logo />
           <p className="mt-5 max-w-xl font-mono text-[14px] leading-relaxed text-ink-soft">
-            A free, browser-based calculus solver for students and self-learners. Problems are solved on your device and never
-            uploaded.
+            A free online Calculus Solver that helps students and self-learners solve calculus problems instantly. Get clear,
+            step-by-step solutions for derivatives, integrals, limits, and more, directly in your browser. Your calculations stay
+            private and are never uploaded.
           </p>
 
           <p className="mt-6 font-display text-base font-bold text-ink">Follow Us</p>
