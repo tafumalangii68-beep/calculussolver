@@ -96,13 +96,15 @@ const GUIDE_ITEMS: { href: string; label: string; blurb: string; icon: MenuIcon 
   })),
 ];
 
-function MenuIconTile({ icon }: { icon: MenuIcon }) {
+/** `large` is the Calculators mega menu size (48px tile); the default is the Guides dropdown size. */
+function MenuIconTile({ icon, large = false }: { icon: MenuIcon; large?: boolean }) {
   let content: React.ReactNode;
   if (typeof icon === "string") {
-    content = <span className={`font-display font-bold italic leading-none ${icon.length > 2 ? "text-[15px]" : "text-xl"}`}>{icon}</span>;
+    const size = icon.length > 2 ? (large ? "text-[17px]" : "text-[15px]") : large ? "text-[22px]" : "text-xl";
+    content = <span className={`font-display font-bold italic leading-none ${size}`}>{icon}</span>;
   } else if ("top" in icon) {
     content = (
-      <span className="flex flex-col items-center font-display text-[11px] font-bold italic leading-none">
+      <span className={`flex flex-col items-center font-display font-bold italic leading-none ${large ? "text-[12px]" : "text-[11px]"}`}>
         <span>{icon.top}</span>
         <span className="my-[3px] h-px w-5 bg-current" />
         <span>{icon.bottom}</span>
@@ -110,12 +112,14 @@ function MenuIconTile({ icon }: { icon: MenuIcon }) {
     );
   } else {
     const Icon = icon;
-    content = <Icon className="h-5 w-5" />;
+    content = <Icon className={large ? "h-6 w-6" : "h-5 w-5"} />;
   }
   return (
     <span
       aria-hidden
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong ring-1 ring-transparent transition-colors duration-200 group-hover:ring-accent/25 group-focus-visible:ring-accent/25"
+      className={`grid shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-strong ring-1 ring-transparent transition-colors duration-200 group-hover:ring-accent/25 group-focus-visible:ring-accent/25 ${
+        large ? "h-12 w-12" : "h-11 w-11"
+      }`}
     >
       {content}
     </span>
@@ -123,37 +127,49 @@ function MenuIconTile({ icon }: { icon: MenuIcon }) {
 }
 
 /** One dropdown row: icon tile, bold title, short grey description. */
-function MenuItem({ href, label, blurb, icon, current }: { href: string; label: string; blurb: string; icon: MenuIcon; current: boolean }) {
+function MenuItem({ href, label, blurb, icon, current, large = false }: { href: string; label: string; blurb: string; icon: MenuIcon; current: boolean; large?: boolean }) {
   return (
     <li>
       <Link
         href={href}
         aria-current={current ? "page" : undefined}
-        className={`group flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors duration-200 hover:bg-accent-soft/70 focus-visible:bg-accent-soft/70 ${
-          current ? "bg-accent-soft/70" : ""
-        }`}
+        className={`group flex items-center rounded-xl transition-colors duration-200 hover:bg-accent-soft/70 focus-visible:bg-accent-soft/70 ${
+          large ? "gap-3 px-2.5 py-2" : "gap-3.5 px-3 py-2.5"
+        } ${current ? "bg-accent-soft/70" : ""}`}
       >
-        <MenuIconTile icon={icon} />
+        <MenuIconTile icon={icon} large={large} />
         <span className="min-w-0">
           <span
-            className={`block text-[15px] font-semibold leading-snug transition-colors group-hover:text-accent-strong group-focus-visible:text-accent-strong ${
-              current ? "text-accent-strong" : "text-ink"
-            }`}
+            className={`block font-semibold leading-snug transition-colors group-hover:text-accent-strong group-focus-visible:text-accent-strong ${
+              large ? "text-[18px] leading-tight" : "text-[15px]"
+            } ${current ? "text-accent-strong" : "text-ink"}`}
           >
             {label}
           </span>
-          <span className="mt-0.5 block text-[13px] leading-snug text-muted">{blurb}</span>
+          <span className={`mt-0.5 block leading-snug text-muted ${large ? "text-[15px]" : "text-[13px]"}`}>{blurb}</span>
         </span>
       </Link>
     </li>
   );
 }
 
-/** The first seven calculators (the derivative tools) fill the left column; the rest go on the right. */
-const MENU_SPLIT = 7;
+/** The calculators in menu order, split into three columns of near-equal length (5, 4, 4). */
+const MENU_COLUMNS = (() => {
+  const base = Math.floor(calculatorNav.length / 3);
+  const extra = calculatorNav.length % 3;
+  const columns: (typeof calculatorNav)[number][][] = [];
+  let start = 0;
+  for (let i = 0; i < 3; i++) {
+    const size = base + (i < extra ? 1 : 0);
+    columns.push(calculatorNav.slice(start, start + size));
+    start += size;
+  }
+  return columns;
+})();
 
-const panelClass = (open: boolean) =>
-  `absolute top-full z-40 mt-4 rounded-[20px] border border-line bg-surface p-3 shadow-[0_16px_40px_-16px_rgb(30_27_75/0.2)] transition-all duration-200 ${
+/** Dropdown panel; `spacing` sets its gap below the trigger and its padding. */
+const panelClass = (open: boolean, spacing = "mt-4 p-3") =>
+  `absolute top-full z-40 ${spacing} rounded-[20px] border border-line bg-surface shadow-[0_16px_40px_-16px_rgb(30_27_75/0.2)] transition-all duration-200 ${
     open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
   }`;
 
@@ -192,17 +208,18 @@ export function DesktopNav() {
             Home
           </Link>
         </li>
-        <li ref={calcRef} className="relative" {...calc.hover}>
+        {/* Not "relative": the wide mega menu is positioned against the header bar and centred under it. */}
+        <li ref={calcRef} {...calc.hover}>
           <DropdownButton open={calc.open} active={calculatorPaths.has(pathname)} controls="calculator-menu" onClick={calc.toggle}>
             Calculators
           </DropdownButton>
-          {/* Mega menu: two columns with a divider, each item an icon tile, title and short description. */}
-          <div id="calculator-menu" className={`left-1/2 w-[46rem] -translate-x-1/2 xl:left-0 xl:translate-x-0 ${panelClass(calc.open)}`}>
-            <div className="grid grid-cols-2 divide-x divide-line">
-              {[calculatorNav.slice(0, MENU_SPLIT), calculatorNav.slice(MENU_SPLIT)].map((column, ci) => (
-                <ul key={ci} className={`space-y-0.5 ${ci === 0 ? "pr-3" : "pl-3"}`}>
+          {/* Mega menu: three equal columns with thin dividers, each item an icon tile, title and short description. */}
+          <div id="calculator-menu" className={`left-1/2 w-[min(61rem,calc(100vw-2rem))] -translate-x-1/2 ${panelClass(calc.open, "mt-1.5 p-2.5")}`}>
+            <div className="grid grid-cols-3 divide-x divide-line">
+              {MENU_COLUMNS.map((column, ci) => (
+                <ul key={ci} className={ci === 0 ? "pr-2" : ci === 1 ? "px-2" : "pl-2"}>
                   {column.map((c) => (
-                    <MenuItem key={c.slug} href={`/${c.slug}`} label={c.label} blurb={c.blurb} icon={MENU_ICONS[c.slug]} current={pathname === `/${c.slug}`} />
+                    <MenuItem key={c.slug} href={`/${c.slug}`} label={c.label} blurb={c.blurb} icon={MENU_ICONS[c.slug]} current={pathname === `/${c.slug}`} large />
                   ))}
                 </ul>
               ))}
