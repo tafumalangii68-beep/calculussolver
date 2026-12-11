@@ -9,6 +9,8 @@ interface PageMeta {
   absoluteTitle?: boolean;
   type?: "website" | "article";
   noIndex?: boolean;
+  /** The page's own illustration, used as its share image instead of the site-wide one. */
+  image?: { src: string; width: number; height: number; alt: string };
 }
 
 /**
@@ -22,9 +24,10 @@ const SHARE_IMAGE = {
   alt: "Calculus Solver: step-by-step derivatives, integrals and limits, shown beside a curve with a tangent line and the shaded area under it",
 };
 
-export function buildMetadata({ title, description, path, absoluteTitle, type = "website", noIndex }: PageMeta): Metadata {
+export function buildMetadata({ title, description, path, absoluteTitle, type = "website", noIndex, image }: PageMeta): Metadata {
   const url = absoluteUrl(path);
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
+  const shareImage = image ? { url: image.src, width: image.width, height: image.height, alt: image.alt } : SHARE_IMAGE;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -37,9 +40,9 @@ export function buildMetadata({ title, description, path, absoluteTitle, type = 
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       type,
-      images: [SHARE_IMAGE],
+      images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [shareImage] },
   };
 }
 
@@ -120,7 +123,7 @@ export function articleLd(headline: string, path: string, description: string, p
     dateModified: published > siteConfig.contentUpdated ? published : siteConfig.contentUpdated,
     inLanguage: siteConfig.language,
     author: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+    publisher: PUBLISHER,
     ...imageObject(image),
   };
 }
@@ -149,6 +152,25 @@ export function reviewsLd(
       reviewBody: r.message,
       reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
     })),
+  };
+}
+
+/** The site as an organization, with its logo and public contact address. */
+const PUBLISHER = {
+  "@type": "Organization",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png"), width: 512, height: 512 },
+};
+
+export function organizationLd(): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    ...PUBLISHER,
+    description: siteConfig.description,
+    ...(siteConfig.contactEmail
+      ? { email: siteConfig.contactEmail, contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: siteConfig.contactEmail, url: absoluteUrl("/contact") } }
+      : {}),
   };
 }
 

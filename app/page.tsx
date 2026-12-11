@@ -31,14 +31,14 @@ import { Solver } from "@/components/solver/Solver";
 import { posts } from "@/data/blog";
 import { guides } from "@/data/guides";
 import { homeExamples, homeFaqs, homeSolverExamples, syntaxGuide } from "@/data/home";
-import { buildMetadata, webApplicationLd, websiteLd } from "@/lib/seo";
+import { buildMetadata, organizationLd, webApplicationLd, websiteLd } from "@/lib/seo";
 import { calculatorNav } from "@/lib/site-config";
 
 // Approved reviews refresh within a minute (or at once via /api/reviews/revalidate); the solve counter within 5.
 export const revalidate = 60;
 
 const description =
-  "Free calculus solver with step-by-step solutions for derivatives, integrals, limits, Taylor series and critical points. Private: everything runs in your browser.";
+  "Free calculus solver with step-by-step solutions for derivatives, integrals, limits, Taylor series and critical points. Private: it runs in your browser.";
 
 export const metadata = buildMetadata({
   title: "Calculus Solver with Steps – Derivatives, Integrals & Limits",
@@ -121,7 +121,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={[websiteLd(), webApplicationLd("Calculus Solver", "/", description)]} />
+      <JsonLd data={[organizationLd(), websiteLd(), webApplicationLd("Calculus Solver", "/", description)]} />
 
       {/* Hero */}
       <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-navy-gradient pb-40 pt-12 text-white sm:pt-16 lg:pb-44">
@@ -225,7 +225,7 @@ export default function HomePage() {
         <StatsCard />
 
         {/* How it works */}
-        <section aria-labelledby="use" className="pt-24">
+        <section aria-labelledby="use" className="cv-auto pt-24">
           <SectionHeader id="use" eyebrow="How it works" title="How to use the" highlight="solver">
             Four steps from a problem to a fully worked solution.
           </SectionHeader>
@@ -250,7 +250,7 @@ export default function HomePage() {
       </div>
 
       {/* Why use our tools */}
-      <section aria-labelledby="what" className="mt-24 border-y border-line bg-surface py-20">
+      <section aria-labelledby="what" className="cv-auto mt-24 border-y border-line bg-surface py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <div>
             <SectionHeader id="what" eyebrow="Why use our calculus tools" title="What this calculus solver" highlight="does" align="left" />
@@ -285,7 +285,7 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Supported problem types */}
-        <section aria-labelledby="supported" className="pt-24">
+        <section aria-labelledby="supported" className="cv-auto pt-24">
           <SectionHeader id="supported" eyebrow="Popular calculators" title="Supported problem" highlight="types">
             Everything the solver handles, with a typical example of each.
           </SectionHeader>
@@ -303,7 +303,7 @@ export default function HomePage() {
         </section>
 
         {/* Syntax + entry mistakes */}
-        <section aria-labelledby="syntax" className="pt-24">
+        <section aria-labelledby="syntax" className="cv-auto pt-24">
           <SectionHeader id="syntax" eyebrow="Input guide" title="How to type math" highlight="expressions">
             The solver accepts ordinary calculator syntax. Multiplication signs are optional (2x, x sin x and (x+1)(x−1) all work), and
             symbols such as π, √ and ² can be pasted directly.
@@ -339,7 +339,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="entry-mistakes" className="pt-20">
+        <section aria-labelledby="entry-mistakes" className="cv-auto pt-20">
           <h2 id="entry-mistakes" className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
             Common mistakes when entering expressions
           </h2>
@@ -359,7 +359,7 @@ export default function HomePage() {
         </section>
 
         {/* Method */}
-        <section aria-labelledby="method" className="mt-24 grid gap-10 rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-10 lg:grid-cols-[1fr_1.4fr]">
+        <section aria-labelledby="method" className="cv-auto mt-24 grid gap-10 rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <SectionHeader id="method" eyebrow="Methodology" title="How the solver computes results and" highlight="steps" align="left" />
             <Link
@@ -389,7 +389,7 @@ export default function HomePage() {
         </section>
 
         {/* Worked examples */}
-        <section aria-labelledby="examples" className="pt-24">
+        <section aria-labelledby="examples" className="cv-auto pt-24">
           <SectionHeader id="examples" eyebrow="Practice" title="Worked" highlight="examples">
             Try these by hand first, then enter them in the calculator to compare each step.
           </SectionHeader>
@@ -401,7 +401,7 @@ export default function HomePage() {
         </section>
 
         {/* Limitations */}
-        <section aria-labelledby="limits" className="mt-24 rounded-3xl border border-warn/25 bg-warn-soft/60 p-6 sm:p-10">
+        <section aria-labelledby="limits" className="cv-auto mt-24 rounded-3xl border border-warn/25 bg-warn-soft/60 p-6 sm:p-10">
           <div className="prose-body max-w-none">
             <h2 id="limits" className="mt-0">
               Limitations
@@ -424,7 +424,7 @@ export default function HomePage() {
         </section>
 
         {/* Learning guides and articles */}
-        <section aria-labelledby="explore" className="pt-24">
+        <section aria-labelledby="explore" className="cv-auto pt-24">
           <SectionHeader id="explore" eyebrow="Learn" title="Learning guides and" highlight="featured articles">
             Each calculator focuses on one operation; these guides and tutorials explain the techniques behind them from the ground up.
           </SectionHeader>

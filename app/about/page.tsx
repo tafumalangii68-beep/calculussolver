@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const description = "What Calculus Solver is, who it is for, how its answers are checked, and the principles behind it: accuracy, privacy and learning first.";
 
-export const metadata = buildMetadata({ title: "About Us", description, path: "/about" });
+export const metadata = buildMetadata({ title: "About Calculus Solver – Free Step-by-Step Calculus Help", description, path: "/about", absoluteTitle: true });
 
 export default function AboutPage() {
   return (

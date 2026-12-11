@@ -71,7 +71,7 @@ function ChevronItem({ children }: { children: React.ReactNode }) {
 
 export function Footer() {
   return (
-    <footer className="on-light mt-24 border-t border-line bg-surface">
+    <footer className="on-light cv-auto mt-24 border-t border-line bg-surface">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.15fr_1.5fr] lg:gap-8 lg:py-14">
         <div className="min-w-0">
           <Logo />

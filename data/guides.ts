@@ -94,6 +94,11 @@ export const guides: Guide[] = [
           { type: "math", latex: t`(fg)' = f'g + fg' \qquad \left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^{2}}` },
           { type: "p", text: "Use the product rule whenever two non-constant factors are multiplied. The quotient rule is the product rule applied to f·g⁻¹, and is worth memorising for speed. The numerator starts with the derivative of the top: “low d-high minus high d-low, over low squared.”" },
           { type: "p", text: "Before reaching for the quotient rule, check whether simplifying first is easier. (x³ + x)/x is just x² + 1 for x ≠ 0." },
+          {
+            type: "p",
+            text: "Do not confuse the quotient rule with L'Hôpital's rule, which differentiates the top and the bottom separately to evaluate a 0/0 limit. See",
+            link: { href: "/blog/lhopitals-rule-explained-with-examples", label: "L'Hôpital's Rule Explained With Examples" },
+          },
         ],
       },
       {
@@ -137,6 +142,21 @@ export const guides: Guide[] = [
             text: "One of the most common uses of these rules is finding the maxima and minima of a function. Learn how in",
             link: { href: "/blog/how-to-find-critical-points-and-classify-them", label: "How to Find Critical Points and Classify Them" },
           },
+          {
+            type: "p",
+            text: "Differentiate twice and the second derivative shows where a graph bends up or down. Put it to work in",
+            link: { href: "/blog/how-to-identify-inflection-points-using-the-second-derivative", label: "How to Identify Inflection Points Using the Second Derivative" },
+          },
+          {
+            type: "p",
+            text: "Keep differentiating and evaluate every derivative at one point, and you can build a polynomial that approximates the function. Learn how in",
+            link: { href: "/blog/how-to-find-a-taylor-polynomial", label: "How to Find a Taylor Polynomial" },
+          },
+          {
+            type: "p",
+            text: "The same rules work for functions of several variables, one variable at a time. For what those partial derivatives mean on a surface, read",
+            link: { href: "/blog/what-partial-derivatives-mean-geometrically", label: "What Partial Derivatives Mean Geometrically" },
+          },
         ],
       },
     ],
@@ -178,9 +198,9 @@ export const guides: Guide[] = [
     titleClass: "text-guide-integration",
     image: { src: "/images/guide-integration.webp", alt: "One path branching into several routes, each ending at a different shape, representing the choice of integration technique", width: 1600, height: 800, caption: "Each integral calls for a technique. The key skill is choosing the right route before you start." },
     title: "Integration Techniques: How to Choose the Right Method",
-    metaTitle: "Integration Techniques – Substitution, Parts, Partial Fractions",
+    metaTitle: "Integration Techniques: u-Sub, Parts, Partial Fractions",
     description:
-      "A practical guide to choosing an integration technique: basic forms, u-substitution, integration by parts, trig identities and partial fractions, with worked examples.",
+      "How to choose an integration technique: basic forms, u-substitution, integration by parts, trig identities and partial fractions, with worked examples.",
     intro:
       "Integration is harder than differentiation because no single procedure always works. Instead, you recognise the shape of the integrand and pick the matching technique. This guide gives you a decision order and explains each technique with an example.",
     sections: [
@@ -249,6 +269,16 @@ export const guides: Guide[] = [
             type: "p",
             text: "For where the formula comes from and seven worked examples, read",
             link: { href: "/blog/how-to-find-the-average-value-of-a-function-on-an-interval", label: "How to Find the Average Value of a Function on an Interval" },
+          },
+          {
+            type: "p",
+            text: "An integral with an infinite bound, such as ∫₁^∞ 1/x² dx, is defined as a limit at infinity of ordinary definite integrals. For the limit techniques it needs, see",
+            link: { href: "/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes", label: "How to Find Limits at Infinity and Horizontal Asymptotes" },
+          },
+          {
+            type: "p",
+            text: "For an integrand with no elementary antiderivative, such as e^(−x²), you can also integrate its Taylor polynomial term by term to get a good approximation near the center. See",
+            link: { href: "/blog/how-to-find-a-taylor-polynomial", label: "How to Find a Taylor Polynomial" },
           },
         ],
       },

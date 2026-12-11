@@ -6,9 +6,9 @@ import { PageHero } from "@/components/content/PageHero";
 import { buildMetadata, webPageLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-const description = "Contact Calculus Solver to report a wrong answer, suggest a feature, or ask a question about the site.";
+const description = "Contact Calculus Solver to report a wrong answer, suggest a new calculator or feature, or ask a question about the site. We read every message we receive.";
 
-export const metadata = buildMetadata({ title: "Contact Us", description, path: "/contact" });
+export const metadata = buildMetadata({ title: "Contact Calculus Solver – Questions, Feedback & Bug Reports", description, path: "/contact", absoluteTitle: true });
 
 const sideCard = "rounded-3xl border border-line bg-surface p-6 shadow-card";
 const sideTitle = "flex items-center gap-2.5 font-display text-lg font-bold text-ink";

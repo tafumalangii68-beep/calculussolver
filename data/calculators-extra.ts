@@ -9,9 +9,9 @@ export const extraCalculators: CalculatorPage[] = [
   {
     slug: "mixed-partial-derivative-calculator",
     image: { src: "/images/mixed-partial-derivative.webp", alt: "A saddle-shaped surface with one cross-section curving upward and the perpendicular cross-section curving downward through the same point", width: 1600, height: 800, caption: "On a saddle, the x-slice curves up (f_xx > 0) while the y-slice curves down (f_yy < 0). Second partials, including the mixed partial f_xy, describe this shape." },
-    metaTitle: "Mixed Partial Derivative Calculator with Steps – fxy, fyx, fxx",
+    metaTitle: "Mixed Partial Derivative Calculator with Steps – fxy and fyx",
     metaDescription:
-      "Find mixed partial derivatives like fxy and fyx, and repeated partials like fxx and fyy, step by step. Both stages are shown and checked. Free, runs in your browser.",
+      "Find mixed partial derivatives like fxy and fyx, and repeated partials like fxx and fyy, step by step. Both stages are shown and checked. Free to use.",
     h1: "Mixed Partial Derivative Calculator",
     intro:
       "Find second-order partial derivatives of a function of two or more variables: mixed partials such as fxy and fyx, and repeated partials such as fxx and fyy. Each stage of differentiation is shown with the rule used.",
@@ -136,7 +136,7 @@ export const extraCalculators: CalculatorPage[] = [
   {
     slug: "clairauts-theorem-calculator",
     image: { src: "/images/clairauts-theorem.webp", alt: "Two curved paths leaving the same starting point, one passing over the top and one underneath, that arrive at the same end point", width: 1600, height: 800, caption: "Two routes, one destination: differentiating in x then y, or in y then x, gives the same mixed partial when the second partials are continuous." },
-    metaTitle: "Clairaut's Theorem Calculator – Check if fxy = fyx with Steps",
+    metaTitle: "Clairaut's Theorem Calculator – Check fxy = fyx with Steps",
     metaDescription:
       "Compute both mixed partial derivatives fxy and fyx step by step and check whether they are equal, as Clairaut's theorem predicts. Free, runs in your browser.",
     h1: "Clairaut's Theorem Calculator",
@@ -241,7 +241,7 @@ export const extraCalculators: CalculatorPage[] = [
   {
     slug: "leibniz-vs-lagrange-notation-calculator",
     image: { src: "/images/derivative-notation.webp", alt: "An S-shaped curve with a tangent line at one point and a small right triangle showing rise over run along the tangent", width: 1600, height: 800, caption: "The slope of the tangent line is the derivative. Lagrange writes it f′(x); Leibniz writes it dy/dx, a ratio of a small rise to a small run." },
-    metaTitle: "Leibniz vs Lagrange Notation – Derivative Notation Calculator",
+    metaTitle: "Leibniz vs Lagrange Notation Calculator – dy/dx vs f′(x)",
     metaDescription:
       "Compare Leibniz (dy/dx) and Lagrange (f′(x)) notation, plus Euler and Newton. Enter any function to see its derivative written in every notation, with steps.",
     h1: "Leibniz vs Lagrange Notation Calculator",
@@ -341,7 +341,7 @@ export const extraCalculators: CalculatorPage[] = [
     ],
     related: ["derivative-calculator", "second-derivative-calculator", "chain-rule-calculator"],
     guide: { href: "/guides/derivative-rules", label: "Derivative rules explained with examples" },
-    articles: ["how-to-find-the-derivative-of-a-function"],
+    articles: ["how-to-find-the-derivative-of-a-function", "how-to-identify-inflection-points-using-the-second-derivative", "how-to-find-a-taylor-polynomial"],
   },
 
   {

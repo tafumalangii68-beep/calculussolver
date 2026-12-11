@@ -160,7 +160,7 @@ export function GuideView({ guide, collection = GUIDES }: { guide: Guide; collec
           <article className="prose-body max-w-none rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-10 lg:p-12">
             {guide.image && <ContentFigure image={guide.image} className="mb-10" />}
             {guide.sections.map((section, si) => (
-              <section key={section.id} aria-labelledby={section.id} className="scroll-mt-24">
+              <section key={section.id} aria-labelledby={section.id} className={`scroll-mt-24 ${si > 0 ? "cv-auto" : ""}`}>
                 <h2 id={section.id} className={`flex items-start gap-3 ${si === 0 ? "mt-0" : ""}`}>
                   <span aria-hidden className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft font-display text-sm font-bold text-accent-strong">
                     {String(si + 1).padStart(2, "0")}
@@ -193,7 +193,7 @@ export function GuideView({ guide, collection = GUIDES }: { guide: Guide; collec
       </div>
 
       <div className="mx-auto max-w-7xl space-y-20 px-4 pt-20 sm:px-6">
-        <section aria-labelledby="examples" className="scroll-mt-24">
+        <section aria-labelledby="examples" className="cv-auto scroll-mt-24">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-strong">Practice</p>
           <h2 id="examples" className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-[2rem]">
             Worked examples
@@ -207,7 +207,7 @@ export function GuideView({ guide, collection = GUIDES }: { guide: Guide; collec
         </section>
 
         {meta && (
-          <section aria-labelledby="related-calculators">
+          <section aria-labelledby="related-calculators" className="cv-auto">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-strong">Put it into practice</p>
             <h2 id="related-calculators" className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-[2rem]">
               Related calculators
@@ -246,7 +246,7 @@ export function GuideView({ guide, collection = GUIDES }: { guide: Guide; collec
         )}
 
         {related.length > 0 && (
-          <section aria-labelledby="related-articles">
+          <section aria-labelledby="related-articles" className="cv-auto">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-strong">Keep reading</p>
             <h2 id="related-articles" className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-[2rem]">
               Related articles

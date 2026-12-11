@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 const post = getPost("how-to-find-the-average-value-of-a-function-on-an-interval")!;
 const path = `/blog/${post.slug}`;
 
-export const metadata = buildMetadata({ title: post.metaTitle, description: post.description, path, absoluteTitle: true, type: "article" });
+export const metadata = buildMetadata({ title: post.metaTitle, description: post.description, path, absoluteTitle: true, type: "article", image: post.image });
 
 export default function Page() {
   return <GuideView guide={post} collection={{ name: "Blog", path: "/blog" }} />;

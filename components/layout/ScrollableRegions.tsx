@@ -47,12 +47,17 @@ export function ScrollableRegions() {
     window.addEventListener("load", schedule);
     // Web fonts and lazily loaded math can widen formulas after the first check.
     void document.fonts?.ready.then(schedule);
+    // Sections with content-visibility: auto (the cv-auto class) have no layout until they near the
+    // viewport, so their boxes are measured again when they start rendering. The event does not
+    // bubble, hence the capture listener.
+    document.addEventListener("contentvisibilityautostatechange", schedule, true);
     // Solver results and client-side navigation add new formulas and tables.
     const observer = new MutationObserver(schedule);
     observer.observe(document.body, { childList: true, subtree: true });
     return () => {
       window.removeEventListener("resize", schedule);
       window.removeEventListener("load", schedule);
+      document.removeEventListener("contentvisibilityautostatechange", schedule, true);
       observer.disconnect();
       cancelAnimationFrame(frame);
     };

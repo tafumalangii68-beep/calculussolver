@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
 const description =
-  "The methods behind Calculus Solver: parsing, exact simplification, rule-based differentiation and integration, limits, numerical integration and how every answer is verified.";
+  "How Calculus Solver works: parsing, exact simplification, rule-based derivatives and integrals, limits, numerical integration and how each answer is verified.";
 
 export const metadata = buildMetadata({ title: "How the Solver Works", description, path: "/how-it-works" });
 

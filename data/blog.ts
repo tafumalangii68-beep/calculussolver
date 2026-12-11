@@ -15,7 +15,7 @@ export const posts: Guide[] = [
     title: "How to Find the Derivative of a Function (Step-by-Step Guide with Examples)",
     metaTitle: "How to Find the Derivative of a Function: Step-by-Step Guide",
     description:
-      "Learn how to find the derivative of any function step by step: the limit definition, a method for choosing the right rule, worked examples, and how to check your answer.",
+      "Learn how to find the derivative of any function step by step: the limit definition, how to choose the right rule, worked examples and how to check your answer.",
     intro:
       "Finding a derivative is a skill you can learn as a repeatable process. This guide starts with what a derivative means, shows the limit definition once so you know where the rules come from, then gives a step-by-step method that works on any function you'll meet in a first calculus course. Seven fully worked examples follow.",
     sections: [
@@ -334,7 +334,7 @@ export const posts: Guide[] = [
     title: "How to Find Critical Points and Classify Them (First and Second Derivative Test)",
     metaTitle: "How to Find Critical Points: First & Second Derivative Test",
     description:
-      "Learn how to find critical points step by step and classify each one as a local maximum, local minimum or neither using the first and second derivative tests, with worked examples.",
+      "Find critical points step by step and classify each as a local max, local min or neither with the first and second derivative tests. Worked examples included.",
     intro:
       "Critical points are where a function can turn around: the tops of hills, the bottoms of valleys, and a few places that only look like turning points. This guide shows how to find every critical point of a function, then how to decide what each one is with the first derivative test and the second derivative test. Six fully worked examples follow, including the cases where the second derivative test fails.",
     sections: [
@@ -379,6 +379,30 @@ export const posts: Guide[] = [
             type: "p",
             text: "Step 2 does most of the work. Factoring f′ completely makes Step 3 easy and also tells you the sign of f′ on each interval, which you will need for the first derivative test. If you need a refresher on differentiating, see",
             link: { href: "/blog/how-to-find-the-derivative-of-a-function", label: "how to find the derivative of a function" },
+          },
+        ],
+      },
+      {
+        id: "fraction",
+        heading: "How to find the critical points of a fraction",
+        blocks: [
+          {
+            type: "p",
+            text: "When f is a fraction (a rational function), use the quotient rule and write f′ as a single fraction N(x)/D(x). Then:",
+          },
+          {
+            type: "list",
+            items: [
+              "f′(x) = 0 where the numerator N(x) = 0 (and the denominator is not zero).",
+              "f′(x) is undefined where the denominator D(x) = 0. Such a point is a critical point only if f itself is defined there.",
+              "Usually D(x) = 0 is exactly where f is undefined too (a vertical asymptote or a hole), so it is not a critical point, but it still splits the number line in your sign chart.",
+            ],
+          },
+          { type: "p", text: "For example, for f(x) = x²/(x − 1):" },
+          { type: "math", latex: t`f'(x) = \frac{2x(x - 1) - x^{2}}{(x - 1)^{2}} = \frac{x(x - 2)}{(x - 1)^{2}}` },
+          {
+            type: "p",
+            text: "The numerator is zero at x = 0 and x = 2, so those are the critical points. The denominator is zero at x = 1, but f(1) is undefined, so x = 1 is not a critical point. It is a vertical asymptote, and the sign of f′ is checked separately on each side of it.",
           },
         ],
       },
@@ -550,6 +574,18 @@ export const posts: Guide[] = [
         check: { operation: "critical-points", expression: "x/(x^2+1)", expected: "-1, 1" },
       },
       {
+        title: "A fraction with a vertical asymptote",
+        problem: t`f(x) = \frac{x^{2}}{x - 1}`,
+        steps: [
+          { text: "Quotient rule, then factor:", math: t`f'(x) = \frac{x^{2} - 2x}{(x - 1)^{2}} = \frac{x(x - 2)}{(x - 1)^{2}}` },
+          { text: "Numerator = 0 at x = 0 and x = 2. Denominator = 0 at x = 1, but f is undefined there, so x = 1 is not a critical point." },
+          { text: "Second derivative test:", math: t`f''(x) = \frac{2}{(x - 1)^{3}},\quad f''(0) = -2 < 0,\quad f''(2) = 2 > 0` },
+          { text: "So x = 0 is a local maximum with f(0) = 0, and x = 2 is a local minimum with f(2) = 4. The local maximum value is lower than the local minimum value, which is possible because the graph breaks at the asymptote x = 1." },
+        ],
+        answer: t`x = 0 \text{ (local max)},\quad x = 2 \text{ (local min)}`,
+        check: { operation: "critical-points", expression: "x^2/(x - 1)", expected: "0, 2" },
+      },
+      {
         title: "Critical points where f′ does not exist",
         problem: t`f(x) = \left|x^{2} - 4\right|`,
         steps: [
@@ -599,6 +635,10 @@ export const posts: Guide[] = [
       {
         q: "Can a function have no critical points?",
         a: "Yes. f(x) = eˣ and f(x) = x³ + x have derivatives that are always positive, so they are never zero and never undefined. Such functions are always increasing and have no local maxima or minima.",
+      },
+      {
+        q: "How do you find the critical points of a fraction?",
+        a: "Write f′ as a single fraction with the quotient rule. Critical points are where the numerator is zero, plus any points where the denominator is zero but f itself is still defined. Where f is undefined (an asymptote), there is no critical point.",
       },
       {
         q: "Are endpoints of an interval critical points?",
@@ -844,7 +884,7 @@ export const posts: Guide[] = [
     title: "L'Hôpital's Rule Explained With Examples (Step by Step)",
     metaTitle: "L'Hôpital's Rule Explained With Examples (0/0 and ∞/∞)",
     description:
-      "Learn when and how to use L'Hôpital's rule for 0/0 and ∞/∞ limits, how to rewrite 0·∞, ∞ − ∞, 0⁰, 1^∞ and ∞⁰ forms, and when the rule fails, with eight worked examples.",
+      "Learn when and how to use L'Hôpital's rule for 0/0 and ∞/∞ limits, how to rewrite the other indeterminate forms, and when the rule fails. Eight worked examples.",
     intro:
       "Many limits come out as 0/0 or ∞/∞ when you substitute, which tells you nothing about the actual answer. L'Hôpital's rule resolves these by replacing the fraction with the ratio of the derivatives. This guide shows exactly when the rule applies, how to use it step by step, how to turn the other indeterminate forms into 0/0 or ∞/∞, and the cases where it fails. Eight fully worked examples follow.",
     sections: [
@@ -1086,7 +1126,7 @@ export const posts: Guide[] = [
     title: "What Partial Derivatives Mean Geometrically (Slopes, Slices and Tangent Planes)",
     metaTitle: "What Partial Derivatives Mean Geometrically (With Examples)",
     description:
-      "See what ∂f/∂x and ∂f/∂y mean on a surface: slopes of slices, tangent lines, the tangent plane, second partials as curvature and the saddle, with seven worked examples.",
+      "See what ∂f/∂x and ∂f/∂y mean on a surface: slopes of slices, the tangent plane, second partials as curvature and saddle points, with seven worked examples.",
     intro:
       "Computing a partial derivative is easy: treat every other variable as a constant and differentiate. Understanding what the answer means takes a picture. This guide shows partial derivatives as slopes on a surface, explains how the two slopes build the tangent plane, what the second partials say about the shape, and how to read all of it from a contour map. Seven worked examples follow.",
     sections: [
@@ -1349,7 +1389,7 @@ export const posts: Guide[] = [
     title: "How to Identify Inflection Points Using the Second Derivative",
     metaTitle: "How to Find Inflection Points Using the Second Derivative",
     description:
-      "Learn how to identify inflection points step by step with the second derivative: concavity, a sign chart for f″, why f″ = 0 is not enough, and seven worked examples.",
+      "Identify inflection points step by step with the second derivative: concavity, a sign chart for f″, why f″ = 0 is not enough, and seven worked examples.",
     intro:
       "An inflection point is where a curve changes the way it bends: from bending upward like a cup to bending downward like a cap, or the other way round. The second derivative tells you exactly where that happens. This guide explains concavity, gives a step-by-step method for finding inflection points, shows why f″(x) = 0 alone is not enough, and works through seven examples.",
     sections: [
@@ -1631,7 +1671,7 @@ export const posts: Guide[] = [
     title: "How to Find the Average Value of a Function on an Interval",
     metaTitle: "How to Find the Average Value of a Function (With Examples)",
     description:
-      "Learn how to find the average value of a function on [a, b] step by step: where the formula comes from, what it means on a graph, the mean value theorem for integrals, and seven worked examples.",
+      "Find the average value of a function on [a, b] step by step: the formula, what it means on a graph, the mean value theorem for integrals and seven examples.",
     intro:
       "Averaging a list of numbers is easy: add them up and divide by how many there are. But how do you average a function that takes infinitely many values on an interval? Calculus answers this with one integral. This guide shows where the average value formula comes from, how to use it step by step, what it means on a graph, and how to find the point where the function actually equals its average. Seven worked examples follow.",
     sections: [
@@ -1688,7 +1728,7 @@ export const posts: Guide[] = [
       },
       {
         id: "method",
-        heading: "How to find the average value, step by step",
+        heading: "How do you find the average value of a function? Step by step",
         blocks: [
           {
             type: "list",
@@ -1734,6 +1774,11 @@ export const posts: Guide[] = [
               "Average cost, revenue or population over a period, from a continuous model.",
               "Average rate of change: the average value of f′ on [a, b] equals (f(b) − f(a))/(b − a), linking this idea to the mean value theorem for derivatives.",
             ],
+          },
+          {
+            type: "p",
+            text: "The average rate of change is the slope of a secant line; shrink the interval and it becomes the derivative, the slope of the tangent line. For that step, see",
+            link: { href: "/blog/how-to-find-the-derivative-of-a-function", label: "How to Find the Derivative of a Function" },
           },
         ],
       },
@@ -1838,6 +1883,10 @@ export const posts: Guide[] = [
         a: "f_avg = (1/(b − a)) ∫ₐᵇ f(x) dx. Integrate f over the interval, then divide by the interval's length.",
       },
       {
+        q: "How do you find the average value of a function on an interval?",
+        a: "Three steps: compute the definite integral ∫ₐᵇ f(x) dx, find the length of the interval b − a, and divide the integral by the length. For x³ on [0, 2], the integral is 4 and the length is 2, so the average value is 2.",
+      },
+      {
         q: "Is the average value the same as (f(a) + f(b))/2?",
         a: "Only for linear functions. For x³ on [0, 2], the endpoint average is 4 but the true average value is 2.",
       },
@@ -1862,9 +1911,9 @@ export const posts: Guide[] = [
     image: { src: "/images/blog-taylor-polynomial.webp", alt: "A smooth curve and a dashed Taylor polynomial that lie almost on top of each other inside a circle around the center point, then drift apart outside it", width: 1536, height: 1024, caption: "Near the center, the Taylor polynomial is almost indistinguishable from the function. Further away, the two drift apart." },
     published: "2026-11-30",
     title: "How to Find a Taylor Polynomial (Maclaurin Examples Included)",
-    metaTitle: "How to Find a Taylor Polynomial (With Maclaurin Examples)",
+    metaTitle: "How to Find a Taylor Polynomial – Formula & Examples",
     description:
-      "Learn how to find a Taylor polynomial step by step: the formula, why it works, Maclaurin polynomials for eˣ, sin x and ln(1 + x), choosing the center, the error bound, and seven worked examples.",
+      "Learn how to find a Taylor polynomial step by step: the formula, Maclaurin polynomials for eˣ, sin x and ln(1 + x), the error bound and seven worked examples.",
     intro:
       "Calculators and computers cannot evaluate eˣ, sin x or √x directly. They only add and multiply. A Taylor polynomial is how a complicated function is replaced by a simple polynomial that behaves almost the same near a chosen point. This guide shows the Taylor polynomial formula, why it works, how to build one step by step, and how a Maclaurin polynomial is just the special case centered at 0. Seven worked examples follow, from eˣ and sin x to approximating √4.1 by hand.",
     sections: [
@@ -1970,6 +2019,11 @@ export const posts: Guide[] = [
             type: "p",
             text: "If f or one of its derivatives is undefined at a, there is no Taylor polynomial at that center, and you must choose another.",
           },
+          {
+            type: "p",
+            text: "Every coefficient needs a higher derivative evaluated at the center, so fluent differentiation is the real skill here. For a refresher on the rules, read",
+            link: { href: "/blog/how-to-find-the-derivative-of-a-function", label: "How to Find the Derivative of a Function" },
+          },
         ],
       },
       {
@@ -1994,6 +2048,11 @@ export const posts: Guide[] = [
           {
             type: "p",
             text: "A Taylor polynomial stops at degree n. A Taylor series keeps going forever: it is the limit of T_n as n → ∞. For eˣ, sin x and cos x the series equals the function for every x. For others, such as ln(1 + x) and 1/(1 − x), the series only converges on an interval (here −1 < x ≤ 1 and −1 < x < 1), and outside it adding more terms makes things worse, not better.",
+          },
+          {
+            type: "p",
+            text: "Taylor polynomials are also a fast way to evaluate 0/0 limits: replace the top and bottom by their first few terms and cancel. Compare that approach with",
+            link: { href: "/blog/lhopitals-rule-explained-with-examples", label: "L'Hôpital's Rule Explained With Examples" },
           },
         ],
       },
@@ -2126,7 +2185,7 @@ export const posts: Guide[] = [
     title: "How to Find Limits at Infinity and Horizontal Asymptotes",
     metaTitle: "How to Find Limits at Infinity and Horizontal Asymptotes",
     description:
-      "Learn how to find limits at infinity step by step: the degree rules for rational functions, dividing by the highest power, square roots, exponentials, ∞ − ∞ forms, slant asymptotes, and eight worked examples.",
+      "Find limits at infinity and horizontal asymptotes step by step: degree rules, dividing by the highest power, square roots, ∞ − ∞ and eight worked examples.",
     intro:
       "What happens to a function when x gets very large, or very negative? Often the graph levels off and flattens towards a horizontal line: a horizontal asymptote. Finding it means finding a limit at infinity. This guide shows what limits at infinity mean, the quick degree rules for rational functions, the divide-by-the-highest-power method that explains them, and how to handle square roots, exponentials and ∞ − ∞ forms. Eight worked examples follow.",
     sections: [

@@ -10,7 +10,7 @@ export const derivativeCalculators: CalculatorPage[] = [
   {
     slug: "second-derivative-calculator",
     image: { src: "/images/second-derivative.webp", alt: "An S-shaped curve that bends downward on the left and upward on the right, with its inflection point marked where the bending changes", width: 1600, height: 800, caption: "Concave down on the left (f″ < 0), concave up on the right (f″ > 0). Where the bending switches is the inflection point." },
-    metaTitle: "Second Derivative Calculator with Steps – f″(x) and Concavity",
+    metaTitle: "Second Derivative Calculator with Steps – f″(x), Concavity",
     metaDescription:
       "Find the second derivative f″(x) of any function step by step, then use it for concavity, inflection points and the second derivative test. Free and private.",
     h1: "Second Derivative Calculator",
@@ -251,7 +251,7 @@ export const derivativeCalculators: CalculatorPage[] = [
   {
     slug: "chain-rule-calculator",
     image: { src: "/images/chain-rule.webp", alt: "Three interlocking gears of different sizes, the middle one highlighted, showing how one turning gear drives the next", width: 1600, height: 800, caption: "Like linked gears, rates of change multiply through a composition: dy/dx = dy/du · du/dx." },
-    metaTitle: "Chain Rule Calculator with Steps – Differentiate Compositions",
+    metaTitle: "Chain Rule Calculator with Steps – Composite Functions",
     metaDescription:
       "Differentiate composite functions with the chain rule step by step. See the outer and inner functions named at every layer, including nested compositions.",
     h1: "Chain Rule Calculator",

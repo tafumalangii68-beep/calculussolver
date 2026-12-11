@@ -152,7 +152,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
     definition: {
       title: page.definition.heading,
       render: () => (
-        <section aria-labelledby="definition" key="definition" className="scroll-mt-24">
+        <section aria-labelledby="definition" key="definition" className="cv-auto scroll-mt-24">
           <SectionHeading id="definition" eyebrow="The idea">
             {page.definition.heading}
           </SectionHeading>
@@ -177,7 +177,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
     rules: {
       title: page.rules.heading,
       render: () => (
-        <section aria-labelledby="rules" key="rules" className="scroll-mt-24">
+        <section aria-labelledby="rules" key="rules" className="cv-auto scroll-mt-24">
           <SectionHeading id="rules" eyebrow={theme.rulesLayout === "steps" ? "Step by step" : theme.rulesLayout === "sheet" ? "Reference" : "Rules"}>
             {page.rules.heading}
           </SectionHeading>
@@ -189,7 +189,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
     how: {
       title: "How this calculator works",
       render: () => (
-        <section aria-labelledby="how" key="how" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
+        <section aria-labelledby="how" key="how" className="cv-auto scroll-mt-24 rounded-3xl border border-line bg-surface p-6 shadow-card sm:p-8">
           <div className="flex items-start gap-4">
             <span aria-hidden className="hidden h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent-strong sm:grid">
               <Cpu className="h-6 w-6" />
@@ -214,7 +214,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
     examples: {
       title: "Worked examples",
       render: () => (
-        <section aria-labelledby="examples" key="examples" className="scroll-mt-24">
+        <section aria-labelledby="examples" key="examples" className="cv-auto scroll-mt-24">
           <SectionHeading id="examples" eyebrow="Practice">
             Worked examples
           </SectionHeading>
@@ -230,7 +230,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
     mistakes: {
       title: "Common mistakes",
       render: () => (
-        <section aria-labelledby="mistakes" key="mistakes" className="scroll-mt-24">
+        <section aria-labelledby="mistakes" key="mistakes" className="cv-auto scroll-mt-24">
           <SectionHeading id="mistakes" eyebrow="Watch out">
             Common mistakes
           </SectionHeading>
@@ -253,7 +253,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
     limitations: {
       title: "Limitations",
       render: () => (
-        <section aria-labelledby="limitations" key="limitations" className="scroll-mt-24 rounded-3xl border border-warn/25 bg-warn-soft/60 p-6 sm:p-8">
+        <section aria-labelledby="limitations" key="limitations" className="cv-auto scroll-mt-24 rounded-3xl border border-warn/25 bg-warn-soft/60 p-6 sm:p-8">
           <div className="flex items-start gap-3">
             <Info aria-hidden className="mt-1.5 h-5 w-5 shrink-0 text-warn" />
             <div className="min-w-0">
@@ -365,7 +365,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
 
       {/* Related */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <section aria-labelledby="related" className="mt-24 scroll-mt-24">
+        <section aria-labelledby="related" className="cv-auto mt-24 scroll-mt-24">
           <SectionHeading id="related" eyebrow="Keep going">
             Related calculators
           </SectionHeading>

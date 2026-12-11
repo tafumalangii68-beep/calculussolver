@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/data/blog";
 import { calculators } from "@/data/calculators";
-import { guides } from "@/data/guides";
+import { guides, type Guide } from "@/data/guides";
 import { indexableRoutes } from "@/lib/routes";
 import { getReviewSummary } from "@/lib/reviews/store";
 import { absoluteUrl } from "@/lib/site-config";
@@ -9,12 +9,18 @@ import { absoluteUrl } from "@/lib/site-config";
 // The Reviews page joins the sitemap once it has approved reviews; rechecked with the review data.
 export const revalidate = 60;
 
+/** Every illustration in an article: the main image, then any figures inside its sections. */
+const articleImages = (a: Guide) => [
+  ...(a.image ? [a.image.src] : []),
+  ...a.sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === "figure" ? [b.image.src] : []))),
+].map(absoluteUrl);
+
 /** Illustrations shown on each page, listed as image-sitemap entries so search engines can find them. */
 const PAGE_IMAGES: Record<string, string[]> = Object.fromEntries([
   ...Object.values(calculators).filter((c) => c.image).map((c) => [`/${c.slug}`, [absoluteUrl(c.image!.src)]]),
-  ...guides.filter((g) => g.image).map((g) => [`/guides/${g.slug}`, [absoluteUrl(g.image!.src)]]),
-  ...posts.filter((p) => p.image).map((p) => [`/blog/${p.slug}`, [absoluteUrl(p.image!.src)]]),
-]);
+  ...guides.map((g) => [`/guides/${g.slug}`, articleImages(g)]),
+  ...posts.map((p) => [`/blog/${p.slug}`, articleImages(p)]),
+].filter(([, images]) => images.length > 0));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { count } = await getReviewSummary();

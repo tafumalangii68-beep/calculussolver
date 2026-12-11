@@ -169,7 +169,7 @@ const coreCalculators: Record<string, CalculatorPage> = {
     image: { src: "/images/integral.webp", alt: "Thin rectangles filling the area under a curve, approximating its integral", width: 1600, height: 800, caption: "A definite integral is the limit of the total area of thin rectangles under the curve as they get narrower." },
     metaTitle: "Integral Calculator with Steps – Definite and Indefinite",
     metaDescription:
-      "Solve indefinite and definite integrals step by step: u-substitution, integration by parts, partial fractions and improper integrals, with every antiderivative verified.",
+      "Solve indefinite and definite integrals step by step: u-substitution, integration by parts, partial fractions and improper integrals, with every answer checked.",
     h1: "Integral Calculator",
     intro:
       "Find antiderivatives and evaluate definite integrals, including improper ones with infinite bounds. Each solution names the technique used, and every antiderivative is checked by differentiating it before you see it.",
@@ -285,11 +285,12 @@ const coreCalculators: Record<string, CalculatorPage> = {
       { q: "Why is my answer different from the back of the book?", a: "Two antiderivatives of the same function can differ by a constant. For example, sin²(x)/2 and −cos²(x)/4 + C are both valid for ∫sin x cos x dx. Differentiate both answers: if you get the integrand each time, both are right." },
       { q: "What does “no elementary antiderivative” mean?", a: "Some functions have antiderivatives that cannot be written using powers, roots, exponentials, logs and trig functions. e^(x²) is the classic example. Its antiderivative is expressed with the special error function. Definite integrals of such functions can still be computed numerically." },
       { q: "How is each answer checked?", a: "The calculator differentiates its own answer and compares it numerically with your integrand at many sample points. Definite integrals are also compared with an independent numerical integration." },
+      { q: "Can I use it as a Fundamental Theorem of Calculus calculator?", a: "Yes. For a definite integral it applies the Fundamental Theorem of Calculus: it finds an antiderivative F, then shows F(b) − F(a) step by step. Choose “Definite integral” and enter the bounds a and b." },
       { q: "Can it solve improper integrals?", a: "Yes. Use inf or -inf as a bound. The calculator also detects vertical asymptotes inside the interval and reports when an integral diverges." },
     ],
     related: ["average-value-of-a-function-calculator", "derivative-calculator", "limit-calculator"],
     guide: { href: "/guides/integration-techniques", label: "Integration techniques: when to use each one" },
-    articles: ["how-to-find-the-average-value-of-a-function-on-an-interval", "how-to-find-the-derivative-of-a-function"],
+    articles: ["how-to-find-the-average-value-of-a-function-on-an-interval", "how-to-find-limits-at-infinity-and-horizontal-asymptotes", "how-to-find-the-derivative-of-a-function"],
   },
 
   "limit-calculator": {
