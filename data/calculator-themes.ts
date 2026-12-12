@@ -91,6 +91,13 @@ export const calculatorThemes: Record<CalculatorSlug, CalculatorTheme> = {
     rulesLayout: "steps",
     glow: "#0d9488",
   },
+  "double-integral-calculator": {
+    highlights: ["Inner then outer steps", "Variable inner bounds", "Exact, cross-checked answers"],
+    quickStart: ["Type f(x, y), like x + y.", "Enter the inner x bounds and the outer y bounds.", "Press Solve to see both integrals worked out."],
+    order: ["definition", "rules", "examples", "how", "mistakes", "limitations"],
+    rulesLayout: "cards",
+    glow: "#0d9488",
+  },
   "limit-calculator": {
     highlights: ["One- and two-sided", "Limits at infinity", "L'Hôpital's rule steps"],
     quickStart: ["Type f(x) and the value x approaches (inf works too).", "Choose both sides, from the left or from the right.", "Press Solve to see which technique evaluates it."],

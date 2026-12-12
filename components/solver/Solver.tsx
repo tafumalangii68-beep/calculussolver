@@ -24,6 +24,7 @@ export const OPERATION_LABELS: Record<Operation, string> = {
   clairaut: "Clairaut's theorem (f_xy vs f_yx)",
   "derivative-notation": "Derivative in every notation",
   "average-value": "Average value",
+  "double-integral": "Double integral",
 };
 
 /** Shorter names where a tab has little room. */
@@ -42,6 +43,7 @@ const OPERATION_SYMBOLS: Record<Operation, string> = {
   clairaut: "fxy=fyx",
   "derivative-notation": "f′ dy/dx",
   "average-value": "f̄",
+  "double-integral": "∬",
 };
 
 const VARIABLES = ["x", "t", "y", "z", "u", "θ"];
@@ -62,6 +64,9 @@ interface Fields {
   variable2: string;
   /** Implicit differentiation: optional point "x, y". */
   implicitPoint: string;
+  /** Double integral: bounds of the outer variable (lower/upper hold the inner bounds). */
+  lower2: string;
+  upper2: string;
 }
 
 const DEFAULTS: Fields = {
@@ -78,6 +83,8 @@ const DEFAULTS: Fields = {
   rangeMax: "10",
   variable2: "",
   implicitPoint: "",
+  lower2: "0",
+  upper2: "1",
 };
 
 function toRequest(op: Operation, f: Fields): SolveRequest {
@@ -101,6 +108,8 @@ function toRequest(op: Operation, f: Fields): SolveRequest {
       return { ...base, variable2: f.variable2 || (f.variable === "y" ? "x" : "y") };
     case "implicit":
       return { ...base, variable: "x", point: f.implicitPoint };
+    case "double-integral":
+      return { ...base, variable2: f.variable2 || (f.variable === "y" ? "x" : "y"), lower: f.lower, upper: f.upper, lower2: f.lower2, upper2: f.upper2 };
     default:
       return base;
   }
@@ -114,6 +123,9 @@ function fromExample(ex: SolverExample, current: Fields): Fields {
   if (ex.operation === "taylor") Object.assign(next, { center: ex.point ?? "0", taylorOrder: ex.order ?? 5 });
   if (ex.operation === "partial-derivative" || ex.operation === "clairaut") next.variable2 = ex.variable2 ?? "";
   if (ex.operation === "implicit") next.implicitPoint = ex.point ?? "";
+  if (ex.operation === "double-integral") {
+    Object.assign(next, { variable2: ex.variable2 ?? "", lower: ex.lower ?? "0", upper: ex.upper ?? "1", lower2: ex.lower2 ?? "0", upper2: ex.upper2 ?? "1" });
+  }
   return next;
 }
 
@@ -168,7 +180,7 @@ export function Solver({ operations, examples, title, initialOrder = 1, initialV
   const set = <K extends keyof Fields>(key: K, value: Fields[K]) => setFields((f) => ({ ...f, [key]: value }));
 
   const isImplicit = operation === "implicit";
-  const isPartial = operation === "partial-derivative" || operation === "clairaut";
+  const isPartial = operation === "partial-derivative" || operation === "clairaut" || operation === "double-integral";
   const preview = useMemo(() => {
     if (!fields.expression.trim()) return null;
     try {
@@ -283,7 +295,7 @@ export function Solver({ operations, examples, title, initialOrder = 1, initialV
           </div>
           <div hidden={isImplicit} className="min-w-0">
             <label htmlFor={id("var")} className={labelClass}>
-              {operation === "clairaut" ? "First variable" : isPartial ? "With respect to" : "Variable"}
+              {operation === "clairaut" ? "First variable" : operation === "double-integral" ? "Inner variable" : isPartial ? "With respect to" : "Variable"}
             </label>
             <select id={id("var")} value={v} onChange={(e) => set("variable", e.target.value)} className={`${inputClass} mt-1 h-12`}>
               {VARIABLES.map((name) => (
@@ -523,6 +535,52 @@ function OperationOptions({
           </select>
           <p className="mt-1 text-xs text-muted">
             Computes f<sub>{fields.variable + second}</sub> and f<sub>{second + fields.variable}</sub>, then compares them.
+          </p>
+        </div>
+      );
+    }
+    case "double-integral": {
+      const outer = fields.variable2 || (fields.variable === "y" ? "x" : "y");
+      return (
+        <div className="mt-4 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+          <div>
+            <label htmlFor={id("lower")} className={labelClass}>
+              Inner {fields.variable} from
+            </label>
+            <input id={id("lower")} value={fields.lower} onChange={(e) => set("lower", e.target.value)} className={small} {...mathInput} placeholder={`0 or ${outer}^2`} />
+          </div>
+          <div>
+            <label htmlFor={id("upper")} className={labelClass}>
+              Inner {fields.variable} to
+            </label>
+            <input id={id("upper")} value={fields.upper} onChange={(e) => set("upper", e.target.value)} className={small} {...mathInput} placeholder={`1 or ${outer}`} />
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label htmlFor={id("var2")} className={labelClass}>
+              Outer variable
+            </label>
+            <select id={id("var2")} value={outer} onChange={(e) => set("variable2", e.target.value)} className={`${inputClass} mt-1`}>
+              {VARIABLES.filter((name) => name !== fields.variable).map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor={id("lower2")} className={labelClass}>
+              Outer {outer} from
+            </label>
+            <input id={id("lower2")} value={fields.lower2} onChange={(e) => set("lower2", e.target.value)} className={small} {...mathInput} placeholder="0" />
+          </div>
+          <div>
+            <label htmlFor={id("upper2")} className={labelClass}>
+              Outer {outer} to
+            </label>
+            <input id={id("upper2")} value={fields.upper2} onChange={(e) => set("upper2", e.target.value)} className={small} {...mathInput} placeholder="2" />
+          </div>
+          <p className="col-span-2 text-xs text-muted sm:col-span-3">
+            Integrates in {fields.variable} first, then in {outer}. The inner bounds may use {outer} (for example 0 to {outer}) for a non-rectangular region; the outer bounds must be numbers.
           </p>
         </div>
       );

@@ -179,7 +179,18 @@ export default function HowItWorksPage() {
         <strong>Learn it:</strong> <Link href="/blog/what-partial-derivatives-mean-geometrically">What partial derivatives mean geometrically</Link>
       </p>
 
-      <h2>10. Implicit differentiation</h2>
+      <h2>10. Double integrals</h2>
+      <p>
+        A double integral is evaluated as an iterated integral. The inner integral is found with the same integrator as above,
+        treating the outer variable as a constant; its bounds may depend on the outer variable, which describes non-rectangular
+        regions. The result is then integrated between the outer bounds. <strong>Check:</strong> the double integral is also
+        computed numerically with nested tanh-sinh quadrature, and the exact answer is shown only if the two agree.
+      </p>
+      <p>
+        <strong>Try it:</strong> <Link href="/double-integral-calculator">Double Integral Calculator</Link>
+      </p>
+
+      <h2>11. Implicit differentiation</h2>
       <p>The equation is rewritten as F(x, y) = 0, and dy/dx comes from the implicit function theorem:</p>
       <Tex display>{t`\frac{dy}{dx} = -\frac{F_{x}}{F_{y}}`}</Tex>
       <p>
@@ -197,7 +208,7 @@ export default function HowItWorksPage() {
       <ul>
         <li>Exact answers are exact. Numerical values are typically accurate to about 10 significant digits.</li>
         <li>Computer algebra can produce answers that are equivalent to, but look different from, a textbook&apos;s.</li>
-        <li>The solver does not support differential equations, multiple integrals, vector calculus, piecewise functions or
+        <li>The solver does not support differential equations, triple or improper double integrals, vector calculus, piecewise functions or
           complex numbers. For several variables it computes partial derivatives up to second order.</li>
         <li>Problems that take more than about 12 seconds are stopped, so the page stays responsive.</li>
       </ul>

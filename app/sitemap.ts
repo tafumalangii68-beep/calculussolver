@@ -17,7 +17,7 @@ const articleImages = (a: Guide) => [
 
 /** Illustrations shown on each page, listed as image-sitemap entries so search engines can find them. */
 const PAGE_IMAGES: Record<string, string[]> = Object.fromEntries([
-  ...Object.values(calculators).filter((c) => c.image).map((c) => [`/${c.slug}`, [absoluteUrl(c.image!.src)]]),
+  ...Object.values(calculators).filter((c) => c.image).map((c) => [`/${c.slug}`, [c.image!, ...(c.figures ?? []).map((f) => f.image)].map((i) => absoluteUrl(i.src))]),
   ...guides.map((g) => [`/guides/${g.slug}`, articleImages(g)]),
   ...posts.map((p) => [`/blog/${p.slug}`, articleImages(p)]),
 ].filter(([, images]) => images.length > 0));

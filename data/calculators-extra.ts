@@ -457,8 +457,147 @@ export const extraCalculators: CalculatorPage[] = [
       { q: "Can the average value be negative?", a: "Yes. If more of the area lies below the x-axis than above it, the definite integral is negative, so the average value is too." },
       { q: "What is the average value of sin(x)?", a: "Over one arch [0, π] it is 2/π ≈ 0.637. Over a full period [0, 2π] it is 0, because the positive and negative halves cancel." },
     ],
-    related: ["integral-calculator", "derivative-calculator", "limit-calculator"],
+    related: ["integral-calculator", "double-integral-calculator", "derivative-calculator", "limit-calculator"],
     guide: { href: "/guides/integration-techniques", label: "Integration techniques for the integral step" },
     articles: ["how-to-find-the-average-value-of-a-function-on-an-interval", "how-to-find-the-derivative-of-a-function"],
+  },
+  {
+    slug: "double-integral-calculator",
+    image: { src: "/images/double-integral.webp", alt: "A curved wireframe surface above a shaded rectangular region in the xy-plane, joined to it by vertical lines that outline the solid underneath", width: 1600, height: 800, caption: "For a positive f, the double integral over R is the volume of the solid between the region R and the surface z = f(x, y)." },
+    figures: [
+      { after: "rules", image: { src: "/images/double-integral-boxes.webp", alt: "A rectangular base divided into a grid of small squares, each carrying a box whose height follows a dome-shaped surface", width: 1600, height: 800, caption: "A double integral is the limit of the total volume of thin boxes, one on each small square of the region, as the squares shrink." } },
+      { after: "examples", image: { src: "/images/double-integral-region.webp", alt: "A right triangle in the xy-plane filled with horizontal strips that get shorter towards the top", width: 1600, height: 800, caption: "On a triangle the inner bounds change with the outer variable: each horizontal strip runs from the left edge to the slanted side, so its length depends on y." } },
+    ],
+    metaTitle: "Double Integral Calculator with Steps – Iterated Integrals",
+    metaDescription:
+      "Evaluate double integrals step by step: the inner integral, then the outer one, over rectangles or regions with variable bounds. Every answer is checked.",
+    h1: "Double Integral Calculator",
+    intro:
+      "Evaluate a double integral ∬ f(x, y) dA as an iterated integral. The calculator integrates in the inner variable first, treating the other as a constant, then integrates the result in the outer variable, with every step shown. Inner bounds can depend on the outer variable, so triangles and other regions work too.",
+    operations: ["double-integral"],
+    solverExamples: [
+      { label: "x + y on [0,1]×[0,2]", operation: "double-integral", expression: "x + y", variable2: "y", lower: "0", upper: "1", lower2: "0", upper2: "2" },
+      { label: "x·sin(y)", operation: "double-integral", expression: "x sin(y)", variable2: "y", lower: "0", upper: "1", lower2: "0", upper2: "pi" },
+      { label: "6xy, x from 0 to y", operation: "double-integral", expression: "6x y", variable2: "y", lower: "0", upper: "y", lower2: "0", upper2: "1" },
+      { label: "e^(x+y)", operation: "double-integral", expression: "e^(x+y)", variable2: "y", lower: "0", upper: "1", lower2: "0", upper2: "1" },
+      { label: "x² + y² on a square", operation: "double-integral", expression: "x^2 + y^2", variable2: "y", lower: "-1", upper: "1", lower2: "-1", upper2: "1" },
+    ],
+    definition: {
+      heading: "What is a double integral?",
+      paragraphs: [
+        "A double integral adds up the values of a function f(x, y) over a region R in the plane. If f is positive, it is the volume of the solid under the surface z = f(x, y) and above R; if f = 1, it is simply the area of R.",
+        "In practice it is computed as an iterated integral: two ordinary definite integrals, one inside the other. Integrate in one variable while holding the other constant, then integrate the result in the remaining variable.",
+      ],
+      formula: t`\iint_{R} f(x, y)\,dA = \int_{c}^{d} \int_{a}^{b} f(x, y)\,dx\,dy`,
+    },
+    rules: {
+      heading: "Rules for double integrals",
+      intro: "These four facts cover most double integral problems.",
+      items: [
+        { name: "Iterated integral", latex: t`\int_{c}^{d} \left[\int_{a}^{b} f(x, y)\,dx\right] dy`, text: "Work from the inside out: the inner integral treats y as a constant and leaves a function of y." },
+        { name: "Fubini's theorem", latex: t`\int_{c}^{d}\!\int_{a}^{b} f\,dx\,dy = \int_{a}^{b}\!\int_{c}^{d} f\,dy\,dx`, text: "On a rectangle, for a continuous f, the order of integration does not change the answer." },
+        { name: "Variable inner bounds", latex: t`\int_{c}^{d} \int_{g_1(y)}^{g_2(y)} f(x, y)\,dx\,dy`, text: "For a region between two curves, the inner bounds are functions of the outer variable; the outer bounds are always numbers." },
+        { name: "Separable integrand", latex: t`\int_{c}^{d}\!\int_{a}^{b} g(x)\,h(y)\,dx\,dy = \int_{a}^{b} g(x)\,dx \cdot \int_{c}^{d} h(y)\,dy`, text: "On a rectangle, a product of a function of x and a function of y splits into two single integrals." },
+      ],
+    },
+    howItWorks: [
+      "The calculator finds an antiderivative of f with respect to the inner variable, treating the outer variable as a constant, using the same rule-based integrator as the integral calculator, and shows each step.",
+      "It substitutes the inner bounds, which may contain the outer variable, to get a function of the outer variable alone, then integrates that between the outer bounds with the Fundamental Theorem of Calculus.",
+      "Independently, it computes the double integral numerically with nested tanh-sinh quadrature. The exact answer is shown only if the two agree; when no antiderivative exists, as for e^(−x²−y²), the numerical value is given instead.",
+    ],
+    examples: [
+      {
+        title: "A rectangle",
+        problem: t`\int_{0}^{2}\int_{0}^{1} (x + y)\,dx\,dy`,
+        steps: [
+          { text: "Inner integral, y held constant:", math: t`\int_{0}^{1} (x + y)\,dx = \left[\frac{x^{2}}{2} + xy\right]_{0}^{1} = \frac{1}{2} + y` },
+          { text: "Outer integral:", math: t`\int_{0}^{2} \left(\frac{1}{2} + y\right)dy = \left[\frac{y}{2} + \frac{y^{2}}{2}\right]_{0}^{2} = 1 + 2 = 3` },
+        ],
+        answer: t`3`,
+        check: { operation: "double-integral", expression: "x + y", variable2: "y", lower: "0", upper: "1", lower2: "0", upper2: "2", expected: "3" },
+      },
+      {
+        title: "A product of x and y",
+        problem: t`\int_{0}^{1}\int_{0}^{2} x y^{2}\,dx\,dy`,
+        steps: [
+          { text: "Inner integral:", math: t`\int_{0}^{2} x y^{2}\,dx = y^{2}\left[\frac{x^{2}}{2}\right]_{0}^{2} = 2y^{2}` },
+          { text: "Outer integral:", math: t`\int_{0}^{1} 2y^{2}\,dy = \frac{2}{3}` },
+          { text: "The integrand is separable, so the answer is also (∫₀² x dx)(∫₀¹ y² dy) = 2 · 1/3." },
+        ],
+        answer: t`\frac{2}{3}`,
+        check: { operation: "double-integral", expression: "x y^2", variable2: "y", lower: "0", upper: "2", lower2: "0", upper2: "1", expected: "2/3" },
+      },
+      {
+        title: "A trig factor",
+        problem: t`\int_{0}^{\pi}\int_{0}^{1} x\sin y\,dx\,dy`,
+        steps: [
+          { text: "Inner integral, sin y is a constant:", math: t`\int_{0}^{1} x\sin y\,dx = \frac{\sin y}{2}` },
+          { text: "Outer integral:", math: t`\int_{0}^{\pi} \frac{\sin y}{2}\,dy = \frac{1}{2}\left[-\cos y\right]_{0}^{\pi} = \frac{1}{2}\cdot 2 = 1` },
+        ],
+        answer: t`1`,
+        check: { operation: "double-integral", expression: "x sin(y)", variable2: "y", lower: "0", upper: "1", lower2: "0", upper2: "pi", expected: "1" },
+      },
+      {
+        title: "An exponential",
+        problem: t`\int_{0}^{1}\int_{0}^{1} e^{x + y}\,dx\,dy`,
+        steps: [
+          { text: "Inner integral:", math: t`\int_{0}^{1} e^{x + y}\,dx = e^{y}\left(e - 1\right)` },
+          { text: "Outer integral:", math: t`(e - 1)\int_{0}^{1} e^{y}\,dy = (e - 1)^{2} \approx 2.952` },
+        ],
+        answer: t`(e - 1)^{2}`,
+        check: { operation: "double-integral", expression: "e^(x+y)", variable2: "y", lower: "0", upper: "1", lower2: "0", upper2: "1", expected: "(e - 1)^2" },
+      },
+      {
+        title: "A triangular region",
+        problem: t`\int_{0}^{1}\int_{0}^{y} 6xy\,dx\,dy`,
+        steps: [
+          { text: "The region is the triangle 0 ≤ x ≤ y ≤ 1. Inner integral, with the upper bound depending on y:", math: t`\int_{0}^{y} 6xy\,dx = \left[3x^{2}y\right]_{x=0}^{x=y} = 3y^{3}` },
+          { text: "Outer integral:", math: t`\int_{0}^{1} 3y^{3}\,dy = \frac{3}{4}` },
+        ],
+        answer: t`\frac{3}{4}`,
+        check: { operation: "double-integral", expression: "6x y", variable2: "y", lower: "0", upper: "y", lower2: "0", upper2: "1", expected: "3/4" },
+      },
+      {
+        title: "Area of a region",
+        problem: t`\int_{0}^{1}\int_{0}^{1 - y} 1\,dx\,dy`,
+        steps: [
+          { text: "With f = 1, the double integral is the area. Inner integral:", math: t`\int_{0}^{1 - y} 1\,dx = 1 - y` },
+          { text: "Outer integral:", math: t`\int_{0}^{1} (1 - y)\,dy = \frac{1}{2}` },
+          { text: "That is the area of the triangle with vertices (0, 0), (1, 0) and (0, 1), as expected." },
+        ],
+        answer: t`\frac{1}{2}`,
+        check: { operation: "double-integral", expression: "1", variable2: "y", lower: "0", upper: "1 - y", lower2: "0", upper2: "1", expected: "1/2" },
+      },
+      {
+        title: "A logarithm from the outer integral",
+        problem: t`\int_{1}^{2}\int_{0}^{1} \frac{x}{y}\,dx\,dy`,
+        steps: [
+          { text: "Inner integral:", math: t`\int_{0}^{1} \frac{x}{y}\,dx = \frac{1}{2y}` },
+          { text: "Outer integral:", math: t`\int_{1}^{2} \frac{1}{2y}\,dy = \frac{1}{2}\left[\ln y\right]_{1}^{2} = \frac{\ln 2}{2} \approx 0.347` },
+        ],
+        answer: t`\frac{\ln 2}{2}`,
+        check: { operation: "double-integral", expression: "x/y", variable2: "y", lower: "0", upper: "1", lower2: "1", upper2: "2", expected: "ln(2)/2" },
+      },
+    ],
+    mistakes: [
+      { title: "Putting the outer variable in the outer bounds", text: "Only the inner bounds may depend on the other variable. The outer bounds must be numbers, or the answer would not be a number." },
+      { title: "Mixing up dx dy and the bounds", text: "The inner bounds go with the inner differential. In ∫∫ f dx dy, the inner bounds are x-values and the outer bounds are y-values." },
+      { title: "Swapping the order on a non-rectangular region without redrawing it", text: "Fubini's theorem lets you swap dx and dy, but for a region between curves the bounds must be worked out again from a sketch." },
+      { title: "Treating the outer variable as a variable too early", text: "In the inner integral, the outer variable is a constant: ∫ xy dx = x²y/2, not x²y²/4." },
+    ],
+    limitations: [
+      "Bounds must be finite. Improper double integrals over infinite regions are not supported.",
+      "The region is described by inner bounds in terms of the outer variable. Polar coordinates and triple integrals are not supported.",
+      "When an antiderivative cannot be found in closed form, the value is computed numerically (about 8 significant digits).",
+    ],
+    faqs: [
+      { q: "How do you calculate a double integral?", a: "Write it as an iterated integral. Integrate in the inner variable while treating the other as a constant, substitute the inner bounds, then integrate the result between the outer bounds." },
+      { q: "Does the order of integration matter?", a: "Not for the answer, if f is continuous (Fubini's theorem). It can matter a lot for the work: one order may be much easier, and for non-rectangular regions the bounds change when you swap." },
+      { q: "What does a double integral represent?", a: "For a positive f, the volume under the surface z = f(x, y) above the region. With f = 1, it gives the area of the region. In physics it gives mass, charge or total amount from a density." },
+      { q: "Can the bounds depend on x or y?", a: "The inner bounds can depend on the outer variable, which describes regions such as triangles. Enter, for example, x from 0 to y and y from 0 to 1." },
+    ],
+    related: ["integral-calculator", "partial-derivative-calculator", "average-value-of-a-function-calculator"],
+    guide: { href: "/guides/integration-techniques", label: "Integration techniques for each single integral" },
+    articles: ["how-to-find-the-average-value-of-a-function-on-an-interval", "what-partial-derivatives-mean-geometrically"],
   },
 ];

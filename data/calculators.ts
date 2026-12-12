@@ -23,6 +23,8 @@ export interface CalculatorPage {
   intro: string;
   /** Optional illustration shown with the definition section. */
   image?: Illustration;
+  /** Further illustrations, each shown at the end of the rules or worked examples section. */
+  figures?: { after: "rules" | "examples"; image: Illustration }[];
   operations: Operation[];
   /** Starting derivative order for the solver (the second derivative calculator uses 2). */
   initialOrder?: number;
@@ -288,7 +290,7 @@ const coreCalculators: Record<string, CalculatorPage> = {
       { q: "Can I use it as a Fundamental Theorem of Calculus calculator?", a: "Yes. For a definite integral it applies the Fundamental Theorem of Calculus: it finds an antiderivative F, then shows F(b) − F(a) step by step. Choose “Definite integral” and enter the bounds a and b." },
       { q: "Can it solve improper integrals?", a: "Yes. Use inf or -inf as a bound. The calculator also detects vertical asymptotes inside the interval and reports when an integral diverges." },
     ],
-    related: ["average-value-of-a-function-calculator", "derivative-calculator", "limit-calculator"],
+    related: ["average-value-of-a-function-calculator", "double-integral-calculator", "derivative-calculator", "limit-calculator"],
     guide: { href: "/guides/integration-techniques", label: "Integration techniques: when to use each one" },
     articles: ["how-to-find-the-average-value-of-a-function-on-an-interval", "how-to-find-limits-at-infinity-and-horizontal-asymptotes", "how-to-find-the-derivative-of-a-function"],
   },

@@ -706,6 +706,180 @@ async function solveAverage(req: SolveRequest): Promise<SolveResult> {
   };
 }
 
+// ---------- double integrals ----------
+
+/** Parses an inner bound of a double integral: a number or an expression in the outer variable only. */
+function parseInnerBound(input: string, label: string, inner: string, outer: string): Node {
+  const text = input.trim();
+  if (!text) throw new MathError(`Enter a value for the ${label}.`);
+  if (/^[+-]?(inf|infinity|∞|oo)$/i.test(text.replace(/\s+/g, ""))) {
+    throw new MathError("Double integrals here need finite bounds.", "Improper double integrals are not supported. Use numbers or expressions in the outer variable.");
+  }
+  let node: Node;
+  try {
+    node = parse(text).node;
+  } catch (err) {
+    if (err instanceof MathError) throw new MathError(`The ${label} is not valid: ${err.message}`, err.hint);
+    throw err;
+  }
+  const bad = [...freeSymbols(node)].filter((s) => s !== outer);
+  if (bad.length) {
+    throw new MathError(
+      bad.includes(inner)
+        ? `The ${label} cannot contain ${inner}, the variable being integrated first.`
+        : `The ${label} may only contain numbers and ${outer}, not ${bad.map((s) => `"${s}"`).join(", ")}.`,
+    );
+  }
+  return node;
+}
+
+async function solveDouble(req: SolveRequest): Promise<SolveResult> {
+  const v = req.variable;
+  const w = req.variable2 ?? (v === "y" ? "x" : "y");
+  if (w === v) throw new MathError("Choose two different variables for the inner and outer integrals.");
+  const { node, notes } = parse(req.expression);
+  const others = [...freeSymbols(node)].filter((s) => s !== v && s !== w);
+  if (others.length) {
+    throw new MathError(
+      `A double integral in ${v} and ${w} cannot contain other letters (${others.map((s) => `"${s}"`).join(", ")}).`,
+      "Replace other letters with numbers, or choose them as the integration variables.",
+    );
+  }
+  const a = parseInnerBound(req.lower ?? "", "inner lower bound", v, w);
+  const b = parseInnerBound(req.upper ?? "", "inner upper bound", v, w);
+  const c = parsePoint(req.lower2 ?? "", "outer lower bound");
+  const d = parsePoint(req.upper2 ?? "", "outer upper bound");
+  if (c.kind !== "finite" || d.kind !== "finite") {
+    throw new MathError("Double integrals here need finite bounds.", "Improper double integrals are not supported.");
+  }
+  const [cNum, dNum] = [evaluate(c.node), evaluate(d.node)];
+  const f = simplify(node);
+  const variableBounds = contains(a, w) || contains(b, w);
+  if (variableBounds) notes.push(`The inner bounds depend on ${w}, so the region is not a rectangle. The ${v}-integral must be done first.`);
+
+  const [aTex, bTex, cTex, dTex] = [toLatex(simplify(a)), toLatex(simplify(b)), pointTex(c), pointTex(d)];
+  const problemLatex = `\\int_{${cTex}}^{${dTex}} \\int_{${aTex}}^{${bTex}} ${wrapped(node)}\\,d${vTex(v)}\\,d${vTex(w)}`;
+
+  // Independent numerical value: nested tanh-sinh quadrature.
+  let numericOk = true;
+  const innerNumeric = (y: number) => {
+    const lo = evaluate(a, { [w]: y });
+    const hi = evaluate(b, { [w]: y });
+    const r = integrateNumeric((x) => evaluate(f, { [v]: x, [w]: y }), lo, hi);
+    if (!r.ok) numericOk = false;
+    return r.value;
+  };
+  const outerNumeric = integrateNumeric(innerNumeric, cNum, dNum);
+  const numericValue = outerNumeric.value;
+  numericOk = numericOk && outerNumeric.ok && Number.isFinite(numericValue);
+  if (!numericOk && !Number.isFinite(numericValue)) {
+    throw new MathError("This double integral does not have a finite value over the region.", "Check the bounds: the integrand may blow up inside the region.");
+  }
+
+  const sections: StepSection[] = [];
+  let exact: Node | null = null;
+  const innerOutcome = await findAntiderivative(f, v);
+  if (innerOutcome.kind === "found") {
+    let G: Node | null = null;
+    try {
+      G = simplify(add(substituteExact(innerOutcome.result, v, b), mul(num(-1), substituteExact(innerOutcome.result, v, a))));
+    } catch (err) {
+      if (!(err instanceof MathError)) throw err;
+    }
+    if (G) {
+      const innerSteps = antiderivativeSections(innerOutcome.steps, innerOutcome.method, innerOutcome.truncated)[0];
+      sections.push({
+        title: `Inner integral: integrate with respect to ${v}`,
+        steps: [
+          { rule: `Treat ${w} as a constant`, latex: `\\int_{${aTex}}^{${bTex}} ${wrapped(node)}\\,d${vTex(v)}`, note: `While integrating in ${v}, every ${w} behaves like a number.`, depth: 0 },
+          ...innerSteps.steps,
+          {
+            rule: "Evaluate at the inner bounds",
+            latex: `\\left[${toLatex(innerOutcome.result)}\\right]_{${vTex(v)}=${aTex}}^{${vTex(v)}=${bTex}} = ${toLatex(G)}`,
+            note: variableBounds ? `Substitute ${v} = ${toText(simplify(b))} and ${v} = ${toText(simplify(a))}; the result is a function of ${w}.` : "Upper bound minus lower bound.",
+            depth: 0,
+          },
+        ],
+        truncated: innerSteps.truncated,
+      });
+      const outerOutcome = await findAntiderivative(G, w);
+      if (outerOutcome.kind === "found") {
+        try {
+          const H = outerOutcome.result;
+          const Hd = substituteExact(H, w, d.node);
+          const Hc = substituteExact(H, w, c.node);
+          const value = simplify(add(Hd, mul(num(-1), Hc)));
+          if (!contains(value, w) && Number.isFinite(evaluate(value))) {
+            const outerSteps = antiderivativeSections(outerOutcome.steps, outerOutcome.method, outerOutcome.truncated)[0];
+            sections.push({
+              title: `Outer integral: integrate with respect to ${w}`,
+              steps: [
+                { rule: "Set up the outer integral", latex: `\\int_{${cTex}}^{${dTex}} ${wrapped(G)}\\,d${vTex(w)}`, depth: 0 },
+                ...outerSteps.steps,
+                {
+                  rule: "Evaluate F(b) − F(a)",
+                  latex: `\\left[${toLatex(H)}\\right]_{${cTex}}^{${dTex}} = \\left(${toLatex(Hd)}\\right) - \\left(${toLatex(Hc)}\\right) = ${toLatex(value)}`,
+                  depth: 0,
+                },
+              ],
+              truncated: outerSteps.truncated,
+            });
+            exact = value;
+          }
+        } catch (err) {
+          if (!(err instanceof MathError)) throw err;
+        }
+      }
+    }
+  }
+
+  if (exact && numericOk) {
+    const exactValue = evaluate(exact);
+    if (Math.abs(exactValue - numericValue) > 1e-6 * Math.max(1, Math.abs(numericValue))) {
+      notes.push("The symbolic result disagreed with numerical integration, so only the numerical value is shown.");
+      exact = null;
+    }
+  }
+  if (exact) {
+    return {
+      ok: true,
+      operation: "double-integral",
+      problemLatex,
+      answerLatex: toLatex(exact),
+      answerText: toText(exact),
+      approx: approxOf(exact),
+      method: `Iterated integration: first in ${v}, then in ${w}, cross-checked with numerical integration.`,
+      sections,
+      notes,
+      check: numericOk
+        ? { status: "verified", message: `Cross-checked: numerical double integration gives ${formatNumber(numericValue)}.` }
+        : { status: "warning", message: "Numerical integration did not fully converge, so only the symbolic result was checked." },
+    };
+  }
+
+  notes.push("An exact antiderivative was not found for every step, so the value is computed numerically.");
+  sections.push({
+    title: "Numerical integration",
+    steps: [{
+      rule: "Nested tanh-sinh quadrature",
+      latex: `${problemLatex} \\approx ${formatNumber(numericValue)}`,
+      note: `The inner integral in ${v} is computed numerically for each ${w}, and those values are integrated in ${w}.`,
+      depth: 0,
+    }],
+  });
+  return {
+    ok: true,
+    operation: "double-integral",
+    problemLatex,
+    answerLatex: `\\approx ${formatNumber(numericValue)}`,
+    answerText: formatNumber(numericValue),
+    method: "Numerical double integration (nested tanh-sinh quadrature).",
+    sections,
+    notes,
+    check: { status: "numeric", message: "This is a numerical approximation, typically accurate to about 8 significant digits." },
+  };
+}
+
 // ---------- implicit differentiation ----------
 
 /** Parses "3, 4" or "(3, 4)" into two exact numbers. */
@@ -905,6 +1079,8 @@ export async function solve(req: SolveRequest): Promise<SolveResult> {
         return solveNotation(req);
       case "average-value":
         return await solveAverage(req);
+      case "double-integral":
+        return await solveDouble(req);
     }
   } catch (err) {
     if (err instanceof MathError) return { ok: false, error: err.message, hint: err.hint };

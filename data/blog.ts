@@ -1264,6 +1264,11 @@ export const posts: Guide[] = [
             type: "p",
             text: "The gradient ∇f points in the direction of steepest ascent, its length is that steepest slope, and it is always perpendicular to the contour line through the point. So the two partial derivatives already contain the slope in every direction.",
           },
+          {
+            type: "p",
+            text: "Partial derivatives differentiate a surface one variable at a time. The reverse idea, integrating one variable at a time, gives the volume under the surface as a double integral. Try one with",
+            link: { href: "/double-integral-calculator", label: "the double integral calculator" },
+          },
         ],
       },
       {
@@ -1780,6 +1785,11 @@ export const posts: Guide[] = [
             text: "The average rate of change is the slope of a secant line; shrink the interval and it becomes the derivative, the slope of the tangent line. For that step, see",
             link: { href: "/blog/how-to-find-the-derivative-of-a-function", label: "How to Find the Derivative of a Function" },
           },
+          {
+            type: "p",
+            text: "The same idea works for a function of two variables: its average over a region R is the double integral of f over R divided by the area of R. Compute the double integral with",
+            link: { href: "/double-integral-calculator", label: "the double integral calculator" },
+          },
         ],
       },
       {
@@ -1881,6 +1891,10 @@ export const posts: Guide[] = [
       {
         q: "What is the formula for the average value of a function?",
         a: "f_avg = (1/(b − a)) ∫ₐᵇ f(x) dx. Integrate f over the interval, then divide by the interval's length.",
+      },
+      {
+        q: "How do you find the average value of a function of two variables?",
+        a: "The same idea in two dimensions: integrate f(x, y) over the region with a double integral, then divide by the region's area. For a rectangle [a, b] × [c, d], divide by (b − a)(d − c).",
       },
       {
         q: "How do you find the average value of a function on an interval?",

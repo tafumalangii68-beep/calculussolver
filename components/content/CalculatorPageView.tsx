@@ -183,6 +183,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
           </SectionHeading>
           <p className="mt-3 max-w-[72ch] text-ink-soft">{page.rules.intro}</p>
           <RulesBlock items={page.rules.items} layout={theme.rulesLayout} />
+          {page.figures?.filter((f) => f.after === "rules").map((f) => <ContentFigure key={f.image.src} image={f.image} className="mt-6" />)}
         </section>
       ),
     },
@@ -224,6 +225,7 @@ export function CalculatorPageView({ page }: { page: CalculatorPage }) {
               <WorkedExample key={example.title} example={example} index={i} />
             ))}
           </div>
+          {page.figures?.filter((f) => f.after === "examples").map((f) => <ContentFigure key={f.image.src} image={f.image} className="mt-6" />)}
         </section>
       ),
     },

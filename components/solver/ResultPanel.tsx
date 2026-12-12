@@ -18,6 +18,7 @@ const RELATED: Record<Operation, { href: string; label: string }> = {
   clairaut: { href: "/blog/what-partial-derivatives-mean-geometrically", label: "See what mixed partials mean geometrically" },
   "derivative-notation": { href: "/blog/how-to-find-the-derivative-of-a-function", label: "Learn how derivatives are found" },
   "average-value": { href: "/integral-calculator", label: "Learn more about definite integrals" },
+  "double-integral": { href: "/integral-calculator", label: "Practise single integrals with the Integral Calculator" },
 };
 
 function CopyButton({ text, label }: { text: string; label: string }) {

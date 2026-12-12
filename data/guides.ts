@@ -267,6 +267,11 @@ export const guides: Guide[] = [
           },
           {
             type: "p",
+            text: "Every technique on this page also works inside a double integral, which is just two single integrals done one after the other. Try one with",
+            link: { href: "/double-integral-calculator", label: "the double integral calculator" },
+          },
+          {
+            type: "p",
             text: "For where the formula comes from and seven worked examples, read",
             link: { href: "/blog/how-to-find-the-average-value-of-a-function-on-an-interval", label: "How to Find the Average Value of a Function on an Interval" },
           },

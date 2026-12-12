@@ -27,6 +27,8 @@ export interface WorkedExample {
     order?: number;
     lower?: string;
     upper?: string;
+    lower2?: string;
+    upper2?: string;
     point?: string;
     side?: "both" | "left" | "right";
   };
@@ -41,6 +43,8 @@ export interface SolverExample {
   order?: number;
   lower?: string;
   upper?: string;
+  lower2?: string;
+  upper2?: string;
   point?: string;
   side?: "both" | "left" | "right";
 }

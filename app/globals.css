@@ -54,6 +54,7 @@
   --color-calc-clairaut: var(--color-ink);
   --color-calc-notation: var(--color-ink);
   --color-calc-average: var(--color-ink);
+  --color-calc-double: var(--color-ink);
   /* Review stars. The darker gold outline keeps them at 3:1 contrast on white. */
   --color-star: #f5b82e;
   --color-star-stroke: #a87300;
@@ -129,6 +130,7 @@
   --color-calc-clairaut-soft: var(--color-surface);
   --color-calc-notation-soft: var(--color-surface);
   --color-calc-average-soft: var(--color-surface);
+  --color-calc-double-soft: var(--color-surface);
 }
 
 /* Hero decorations: slow floating, disabled for reduced motion by the base rule below. */

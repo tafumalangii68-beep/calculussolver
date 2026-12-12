@@ -12,7 +12,9 @@ export type Operation =
   /** An ordinary derivative, also written out in Lagrange, Leibniz, Euler and Newton notation. */
   | "derivative-notation"
   /** Average value of f on [a, b]: the definite integral divided by b − a. */
-  | "average-value";
+  | "average-value"
+  /** Iterated double integral: inner over `variable` (bounds may depend on `variable2`), outer over `variable2`. */
+  | "double-integral";
 
 export type LimitSide = "both" | "left" | "right";
 
@@ -24,9 +26,12 @@ export interface SolveRequest {
   variable2?: string;
   /** Derivative order, or the highest power kept in a Taylor polynomial. */
   order?: number;
-  /** Definite integral (and average value) bounds. */
+  /** Definite integral (and average value) bounds. For a double integral, the inner bounds. */
   lower?: string;
   upper?: string;
+  /** Double integral: bounds of the outer variable (`variable2`). */
+  lower2?: string;
+  upper2?: string;
   /** Limit approach value, or Taylor series center. */
   point?: string;
   side?: LimitSide;

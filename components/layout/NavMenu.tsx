@@ -80,6 +80,7 @@ const MENU_ICONS: Record<CalculatorSlug, MenuIcon> = {
   "leibniz-vs-lagrange-notation-calculator": "ℒ",
   "integral-calculator": "∫",
   "average-value-of-a-function-calculator": ChartColumn,
+  "double-integral-calculator": "∬",
   "limit-calculator": "lim",
   "taylor-series-calculator": "π",
   "critical-points-calculator": Crosshair,

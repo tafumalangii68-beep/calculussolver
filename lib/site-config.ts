@@ -46,7 +46,8 @@ export type CalculatorSlug =
   | "mixed-partial-derivative-calculator"
   | "clairauts-theorem-calculator"
   | "leibniz-vs-lagrange-notation-calculator"
-  | "average-value-of-a-function-calculator";
+  | "average-value-of-a-function-calculator"
+  | "double-integral-calculator";
 
 // `titleClass` gives each calculator its own title colour in the menus (tokens in app/globals.css).
 export const calculatorNav: { slug: CalculatorSlug; label: string; blurb: string; titleClass: string }[] = [
@@ -60,6 +61,7 @@ export const calculatorNav: { slug: CalculatorSlug; label: string; blurb: string
   { slug: "leibniz-vs-lagrange-notation-calculator", label: "Leibniz vs Lagrange Notation", blurb: "dy/dx, f′(x), D and dot notation", titleClass: "text-calc-notation" },
   { slug: "integral-calculator", label: "Integral Calculator", blurb: "Indefinite and definite integrals", titleClass: "text-calc-integral" },
   { slug: "average-value-of-a-function-calculator", label: "Average Value Calculator", blurb: "Average of f(x) on [a, b]", titleClass: "text-calc-average" },
+  { slug: "double-integral-calculator", label: "Double Integral Calculator", blurb: "Iterated integrals over a region", titleClass: "text-calc-double" },
   { slug: "limit-calculator", label: "Limit Calculator", blurb: "One-sided, two-sided and at infinity", titleClass: "text-calc-limit" },
   { slug: "taylor-series-calculator", label: "Taylor Series Calculator", blurb: "Taylor and Maclaurin polynomials", titleClass: "text-calc-taylor" },
   { slug: "critical-points-calculator", label: "Critical Points Calculator", blurb: "Find and classify extrema", titleClass: "text-calc-critical" },

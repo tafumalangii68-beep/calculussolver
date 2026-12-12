@@ -243,7 +243,7 @@ export const derivativeCalculators: CalculatorPage[] = [
       { q: "How do I get a mixed partial like fxy?", a: "Choose x as the first variable and y under “Then with respect to”. The calculator differentiates with respect to x, then y, and shows both stages." },
       { q: "Is fxy always equal to fyx?", a: "For functions with continuous second partial derivatives, yes; this is Clairaut's theorem. Every function in a typical course meets that condition where it is defined." },
     ],
-    related: ["mixed-partial-derivative-calculator", "clairauts-theorem-calculator", "implicit-differentiation-calculator"],
+    related: ["mixed-partial-derivative-calculator", "clairauts-theorem-calculator", "implicit-differentiation-calculator", "double-integral-calculator"],
     guide: { href: "/guides/derivative-rules", label: "The derivative rules every partial derivative uses" },
     articles: ["what-partial-derivatives-mean-geometrically", "how-to-find-the-derivative-of-a-function"],
   },

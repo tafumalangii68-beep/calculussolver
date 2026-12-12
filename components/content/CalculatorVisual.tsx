@@ -19,6 +19,7 @@ export const visualLabels: Record<CalculatorSlug, string> = {
   "clairauts-theorem-calculator": "Two paths from f to the same mixed partial derivative: through f_x and then y, or through f_y and then x",
   "leibniz-vs-lagrange-notation-calculator": "The same derivative written four ways: f′(x), dy/dx, D_x f and a dot over y",
   "average-value-of-a-function-calculator": "The area under a curve on [a, b] beside a rectangle of the same area, whose height is the average value",
+  "double-integral-calculator": "A curved surface over a rectangular region in the xy-plane, with the solid under it sliced into thin strips, illustrating volume as a double integral",
 };
 
 const W = 400;
@@ -229,6 +230,32 @@ export function CalculatorVisual({ slug, label }: { slug: CalculatorSlug; label:
           <text x="200" y="245" textAnchor="middle" fill="#ffffff" fillOpacity="0.6" fontSize="13" fontFamily="var(--font-inter), system-ui, sans-serif">
             four ways to write the same derivative
           </text>
+        </Frame>
+      );
+    }
+    case "double-integral-calculator": {
+      // Oblique view: a rectangle R in the xy-plane, a curved roof above it and vertical slices between them.
+      const P = (x: number, y: number, z: number) => [80 + x * 200 + y * 70, 215 - y * 55 - z * 120] as const;
+      const roof = (x: number, y: number) => 0.55 + 0.35 * Math.sin(Math.PI * x) * (0.6 + 0.4 * y);
+      const line = (pts: (readonly [number, number])[]) => pts.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)} ${py.toFixed(1)}`).join(" ");
+      const base = line([P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0), P(0, 0, 0)]);
+      const xs = [0.1, 0.3, 0.5, 0.7, 0.9];
+      return (
+        <Frame label={label}>
+          <path d={base} fill={ACCENT} fillOpacity="0.14" stroke={ACCENT} strokeWidth="2" />
+          {xs.map((x) => {
+            const ys = Array.from({ length: 11 }, (_, i) => i / 10);
+            const top = ys.map((y) => P(x, y, roof(x, y)));
+            const d = `${line([P(x, 0, 0), ...top, P(x, 1, 0)])} Z`;
+            return <path key={x} d={d} fill="#10b981" fillOpacity="0.12" stroke={CURVE} strokeOpacity="0.55" strokeWidth="1.5" />;
+          })}
+          {[0, 1].map((y) => (
+            <path key={y} d={line(Array.from({ length: 21 }, (_, i) => P(i / 20, y, roof(i / 20, y))))} fill="none" stroke={CURVE} strokeWidth="3.5" strokeLinecap="round" />
+          ))}
+          <Label x={P(0.45, 0, 0)[0]} y={P(0.45, 0, 0)[1] + 22} size={15} color={ACCENT}>R</Label>
+          <Label x={P(1, 1, 0)[0] + 8} y={P(1, 1, 0)[1] + 4} size={14}>y</Label>
+          <Label x={P(1, 0, 0)[0] + 8} y={P(1, 0, 0)[1] + 4} size={14}>x</Label>
+          <Label x={P(0.5, 1, 0.95)[0] - 20} y={34} size={16}>z = f(x, y)</Label>
         </Frame>
       );
     }

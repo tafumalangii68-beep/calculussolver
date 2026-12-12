@@ -21,6 +21,7 @@ export const calculatorStyle: Record<CalculatorSlug, { card: string; text: strin
   "clairauts-theorem-calculator": { card: "bg-calc-clairaut-soft", text: "text-calc-clairaut", icon: <span className="font-display text-lg font-bold italic">=</span> },
   "leibniz-vs-lagrange-notation-calculator": { card: "bg-calc-notation-soft", text: "text-calc-notation", icon: <span className="font-display text-lg font-bold italic">f′</span> },
   "average-value-of-a-function-calculator": { card: "bg-calc-average-soft", text: "text-calc-average", icon: <span className="font-display text-2xl font-bold italic">f̄</span> },
+  "double-integral-calculator": { card: "bg-calc-double-soft", text: "text-calc-double", icon: <span className="font-display text-2xl font-bold italic">∬</span> },
   "chain-rule-calculator": { card: "bg-calc-chain-soft", text: "text-calc-chain", icon: <Link2 className="h-7 w-7" strokeWidth={2.25} /> },
   "implicit-differentiation-calculator": {
     card: "bg-calc-implicit-soft",
@@ -48,6 +49,7 @@ export const CARD_ORDER: CalculatorSlug[] = [
   "clairauts-theorem-calculator",
   "leibniz-vs-lagrange-notation-calculator",
   "average-value-of-a-function-calculator",
+  "double-integral-calculator",
 ];
 
 /** Calculator cards: a plain bordered card with icon, title, short description and arrow. */

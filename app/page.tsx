@@ -408,7 +408,7 @@ export default function HomePage() {
             </h2>
             <p>No solver handles everything, and this one tells you when it reaches its limits. It does not currently support:</p>
             <ul>
-              <li>Differential equations, multiple integrals or vector calculus. (Partial derivatives up to second order are supported.)</li>
+              <li>Differential equations, triple integrals or vector calculus. (Partial derivatives up to second order and double integrals are supported.)</li>
               <li>Piecewise functions, floor and ceiling, factorials, or complex numbers.</li>
               <li>Convergence tests for infinite series, or word problems.</li>
               <li>
