@@ -81,6 +81,15 @@ export const articleMeta: Record<string, ArticleMeta> = {
       { after: "mvt", kind: "tip", text: "To find c, solve f(c) = f_avg and keep only the solutions that lie in [a, b]." },
     ],
   },
+  "how-to-solve-optimization-problems-in-calculus": {
+    category: "Derivatives",
+    related: ["critical-points-calculator", "derivative-calculator", "second-derivative-calculator"],
+    callouts: [
+      { after: "method", kind: "tip", text: "Before differentiating, check that the objective depends on one variable only. If it still has two, use the constraint again." },
+      { after: "absolute", kind: "note", text: "A local maximum is not automatically the best value. Compare endpoints, or use a test that covers the whole domain." },
+      { after: "setups", kind: "tip", text: "For distance, minimize D² instead of D: same answer, much easier derivative." },
+    ],
+  },
   "how-to-find-limits-at-infinity-and-horizontal-asymptotes": {
     category: "Limits",
     related: ["limit-calculator", "derivative-calculator", "critical-points-calculator"],

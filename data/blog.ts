@@ -519,6 +519,11 @@ export const posts: Guide[] = [
             text: "On an unbounded interval such as (−∞, ∞) there are no endpoints to check. Instead, compare the critical values with the function's behaviour as x → ±∞, which you find with limits at infinity. See",
             link: { href: "/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes", label: "How to Find Limits at Infinity and Horizontal Asymptotes" },
           },
+          {
+            type: "p",
+            text: "Absolute extrema are the heart of word problems that ask for the largest area, the least cost or the shortest distance. For the full method and seven examples, read",
+            link: { href: "/blog/how-to-solve-optimization-problems-in-calculus", label: "How to Solve Optimization Problems in Calculus" },
+          },
         ],
       },
       {
@@ -2481,6 +2486,225 @@ export const posts: Guide[] = [
       },
     ],
     calculator: { href: "/limit-calculator", label: "Find any limit at infinity step by step with the Limit Calculator" },
+  },
+  {
+    slug: "how-to-solve-optimization-problems-in-calculus",
+    titleClass: "text-blog-optimization",
+    image: { src: "/images/blog-optimization.webp", alt: "A square sheet with its four corners cut out and dashed fold lines, a curve with one peak, and the open-top box made by folding up the sides", width: 1536, height: 1024, caption: "Cut the corners too small and the box is shallow; cut them too large and the base shrinks. The volume peaks at one cut size in between." },
+    published: "2026-12-13",
+    title: "How to Solve Optimization Problems in Calculus",
+    metaTitle: "How to Solve Optimization Problems in Calculus (Examples)",
+    description:
+      "Solve calculus optimization problems step by step: set up the objective and constraint, find the domain, use critical points and check the answer. 7 examples.",
+    intro:
+      "What dimensions give the largest area for a fixed length of fence? How should a can be shaped to use the least metal? Optimization problems ask for the best value of a quantity, and calculus finds it with critical points. This guide gives a step-by-step method that works for every optimization problem, shows how to turn a word problem into a function, explains how to be sure you have the maximum or minimum, and works through seven classic examples.",
+    sections: [
+      {
+        id: "what",
+        heading: "What is an optimization problem?",
+        blocks: [
+          {
+            type: "p",
+            text: "An optimization problem asks for the largest or smallest value of some quantity: the most area, the least cost, the shortest distance, the greatest profit. The quantity being maximized or minimized is called the objective function.",
+          },
+          {
+            type: "p",
+            text: "Usually the objective depends on two or more variables that are tied together by a condition, called the constraint: a fixed perimeter, a fixed volume, a point that must lie on a curve. The constraint is what lets you write the objective as a function of one variable, so that ordinary derivatives can find its maximum or minimum.",
+          },
+          { type: "math", latex: t`\text{maximize or minimize } f(x) \quad \text{for } x \text{ in its domain}` },
+        ],
+      },
+      {
+        id: "method",
+        heading: "How to solve optimization problems, step by step",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Step 1: Read the problem and draw a picture. Label every quantity that can change with a variable.",
+              "Step 2: Write the objective: a formula for the quantity to maximize or minimize, such as A = xy.",
+              "Step 3: Write the constraint: the equation that links the variables, such as 2x + 2y = 100.",
+              "Step 4: Use the constraint to eliminate all but one variable, so the objective becomes f(x).",
+              "Step 5: Find the domain of f from the physical situation: lengths must be positive, a cut cannot be wider than the sheet.",
+              "Step 6: Find the critical points: solve f′(x) = 0 and note where f′ is undefined, keeping only points in the domain.",
+              "Step 7: Confirm it is the absolute maximum or minimum (see the next section), then answer the question that was asked, with units.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Steps 2 to 5 turn the words into mathematics and are where most of the thinking is. Step 6 is the calculus you already know from finding critical points; for a refresher on that step, read",
+            link: { href: "/blog/how-to-find-critical-points-and-classify-them", label: "How to Find Critical Points and Classify Them" },
+          },
+        ],
+      },
+      {
+        id: "absolute",
+        heading: "Making sure it is the absolute maximum or minimum",
+        blocks: [
+          {
+            type: "p",
+            text: "Optimization needs the absolute (global) best value on the domain, not just a local one. Use whichever of these tests fits:",
+          },
+          {
+            type: "list",
+            items: [
+              "Closed interval method: if the domain is a closed interval [a, b] and f is continuous, compare f at each critical point and at both endpoints. The largest value is the maximum, the smallest is the minimum.",
+              "Only one critical point: if f has exactly one critical point on an interval and it is a local maximum (or minimum), it is the absolute maximum (or minimum) there.",
+              "Sign of f′: if f′ > 0 to the left of c and f′ < 0 to the right everywhere in the domain, f(c) is the absolute maximum (reverse the signs for a minimum).",
+              "Second derivative: if f″ < 0 on the whole domain, the graph is concave down everywhere, so any critical point is the absolute maximum (f″ > 0 everywhere gives a minimum).",
+            ],
+          },
+          {
+            type: "p",
+            text: "On an open interval such as (0, ∞), there are no endpoints to compare, so look at what f does at the edges of the domain instead. If f → ∞ at both ends, a single critical point must be the minimum. Those end values are limits, worked out as in",
+            link: { href: "/blog/how-to-find-limits-at-infinity-and-horizontal-asymptotes", label: "How to Find Limits at Infinity and Horizontal Asymptotes" },
+          },
+        ],
+      },
+      {
+        id: "setups",
+        heading: "Common types of optimization problems",
+        blocks: [
+          {
+            type: "table",
+            caption: "Typical objectives and constraints",
+            headers: ["Problem", "Objective", "Constraint"],
+            rows: [
+              [t`\text{Fencing}`, t`A = xy`, t`2x + 2y = P`],
+              [t`\text{Open box}`, t`V = x(L - 2x)^{2}`, t`0 < x < L/2`],
+              [t`\text{Can or cylinder}`, t`S = 2\pi r^{2} + 2\pi r h`, t`\pi r^{2} h = V`],
+              [t`\text{Closest point}`, t`D^{2} = (x - a)^{2} + (y - b)^{2}`, t`y = g(x)`],
+              [t`\text{Revenue}`, t`R = p\,q`, t`q = \text{demand}(p)`],
+            ],
+          },
+          {
+            type: "p",
+            text: "A useful trick for distance problems: minimize the squared distance D² instead of D. The square root is increasing, so both are smallest at the same point, and D² has no root to differentiate.",
+          },
+        ],
+      },
+      {
+        id: "mistakes",
+        heading: "Common mistakes to avoid",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Differentiating the objective while it still has two variables. Use the constraint first, so f depends on one variable only.",
+              "Ignoring the domain. A critical point outside the physical range (a negative length, a cut wider than the sheet) is not an answer.",
+              "Forgetting the endpoints on a closed interval. The best value can occur at an endpoint, not at a critical point.",
+              "Stopping at x. The question may ask for the area, the dimensions or the cost, so finish by computing what was actually asked.",
+              "Not checking that the critical point is a maximum and not a minimum (or the other way round).",
+              "Leaving out units, or mixing units, such as centimetres for the radius and metres for the height.",
+            ],
+          },
+        ],
+      },
+    ],
+    examples: [
+      {
+        title: "The largest rectangle for a fixed fence",
+        problem: t`\text{100 m of fence encloses a rectangle. Maximize its area.}`,
+        steps: [
+          { text: "Objective A = xy. Constraint 2x + 2y = 100, so y = 50 − x:", math: t`A(x) = x(50 - x),\quad 0 \le x \le 50` },
+          { text: "Differentiate and solve:", math: t`A'(x) = 50 - 2x = 0 \;\Rightarrow\; x = 25` },
+          { text: "Closed interval: A(0) = A(50) = 0 and A(25) = 625. So x = y = 25: the best rectangle is a square." },
+        ],
+        answer: t`25\ \text{m} \times 25\ \text{m},\quad A = 625\ \text{m}^{2}`,
+        check: { operation: "critical-points", expression: "x(50 - x)", rangeMin: "0", rangeMax: "50", expected: "25" },
+      },
+      {
+        title: "Fencing along a river",
+        problem: t`\text{600 m of fence, three sides (the river is the fourth). Maximize the area.}`,
+        steps: [
+          { text: "Two sides of length x and one of length y: 2x + y = 600, so y = 600 − 2x:", math: t`A(x) = x(600 - 2x),\quad 0 \le x \le 300` },
+          { text: "Differentiate:", math: t`A'(x) = 600 - 4x = 0 \;\Rightarrow\; x = 150` },
+          { text: "Then y = 300 and A = 45 000 m². The endpoints give area 0, so this is the maximum. Here the best shape is not a square: the side along the river is twice as long." },
+        ],
+        answer: t`x = 150\ \text{m},\ y = 300\ \text{m},\quad A = 45\,000\ \text{m}^{2}`,
+        check: { operation: "critical-points", expression: "x(600 - 2x)", rangeMin: "0", rangeMax: "300", expected: "150" },
+      },
+      {
+        title: "An open box from a square sheet",
+        problem: t`\text{Cut squares of side } x \text{ from the corners of a 30 cm sheet and fold up the sides.}`,
+        steps: [
+          { text: "The base is (30 − 2x) by (30 − 2x) and the height is x:", math: t`V(x) = x(30 - 2x)^{2},\quad 0 \le x \le 15` },
+          { text: "Differentiate with the product rule and factor:", math: t`V'(x) = (30 - 2x)^{2} - 4x(30 - 2x) = (30 - 2x)(30 - 6x)` },
+          { text: "V′ = 0 at x = 5 and at x = 15. But x = 15 is an endpoint where V = 0 (nothing is left of the base)." },
+          { text: "Compare: V(0) = V(15) = 0 and V(5) = 5 · 20² = 2000. So cut 5 cm squares." },
+        ],
+        answer: t`x = 5\ \text{cm},\quad V = 2000\ \text{cm}^{3}`,
+        check: { operation: "critical-points", expression: "x(30 - 2x)^2", rangeMin: "0", rangeMax: "15", expected: "5, 15" },
+      },
+      {
+        title: "The smallest perimeter for a fixed area",
+        problem: t`\text{A rectangle has area } 64\ \text{m}^{2}. \text{ Minimize its perimeter.}`,
+        steps: [
+          { text: "xy = 64, so y = 64/x:", math: t`P(x) = 2x + \frac{128}{x},\quad x > 0` },
+          { text: "Differentiate:", math: t`P'(x) = 2 - \frac{128}{x^{2}} = 0 \;\Rightarrow\; x^{2} = 64 \;\Rightarrow\; x = 8` },
+          { text: "x = −8 is outside the domain. P → ∞ as x → 0⁺ and as x → ∞, and P″(x) = 256/x³ > 0, so x = 8 is the minimum: an 8 × 8 square with P = 32 m." },
+        ],
+        answer: t`8\ \text{m} \times 8\ \text{m},\quad P = 32\ \text{m}`,
+        check: { operation: "critical-points", expression: "2x + 128/x", rangeMin: "0", rangeMax: "64", expected: "8" },
+      },
+      {
+        title: "The can that uses the least metal",
+        problem: t`\text{A closed cylinder holds } 1000\ \text{cm}^{3}. \text{ Minimize its surface area.}`,
+        steps: [
+          { text: "Constraint πr²h = 1000 gives h = 1000/(πr²). Substitute into S = 2πr² + 2πrh:", math: t`S(r) = 2\pi r^{2} + \frac{2000}{r},\quad r > 0` },
+          { text: "Differentiate:", math: t`S'(r) = 4\pi r - \frac{2000}{r^{2}} = 0 \;\Rightarrow\; r^{3} = \frac{500}{\pi} \;\Rightarrow\; r = \sqrt[3]{\frac{500}{\pi}} \approx 5.42\ \text{cm}` },
+          { text: "S″(r) = 4π + 4000/r³ > 0, so this is the minimum. Then h = 1000/(πr²) ≈ 10.84 cm." },
+          { text: "Notice h = 2r: the most economical can is exactly as tall as it is wide." },
+        ],
+        answer: t`r = \sqrt[3]{500/\pi} \approx 5.42\ \text{cm},\quad h = 2r \approx 10.84\ \text{cm}`,
+        check: { operation: "critical-points", expression: "2 pi x^2 + 2000/x", rangeMin: "0", rangeMax: "20", expected: "(500/pi)^(1/3)" },
+      },
+      {
+        title: "The closest point on a curve",
+        problem: t`\text{Find the point on } y = \sqrt{x} \text{ closest to } (3, 0).`,
+        steps: [
+          { text: "Minimize the squared distance, with y² = x:", math: t`D^{2}(x) = (x - 3)^{2} + \left(\sqrt{x}\right)^{2} = (x - 3)^{2} + x,\quad x \ge 0` },
+          { text: "Differentiate:", math: t`\frac{d}{dx}D^{2} = 2(x - 3) + 1 = 0 \;\Rightarrow\; x = \frac{5}{2}` },
+          { text: "D² is a parabola opening upward, so this is the minimum. The point is (5/2, √(5/2)), at distance √(11/4) = √11/2 ≈ 1.66." },
+        ],
+        answer: t`\left(\tfrac{5}{2}, \sqrt{\tfrac{5}{2}}\right),\quad D = \tfrac{\sqrt{11}}{2}`,
+        check: { operation: "critical-points", expression: "(x - 3)^2 + x", rangeMin: "0", rangeMax: "10", expected: "5/2" },
+      },
+      {
+        title: "Maximizing revenue",
+        problem: t`\text{At price } p \text{ dollars, } q = 200 - 4p \text{ items sell. Maximize revenue.}`,
+        steps: [
+          { text: "Revenue is price times quantity:", math: t`R(p) = p(200 - 4p),\quad 0 \le p \le 50` },
+          { text: "Differentiate:", math: t`R'(p) = 200 - 8p = 0 \;\Rightarrow\; p = 25` },
+          { text: "At p = 25, q = 100 items sell and R = 2500 dollars. R(0) = R(50) = 0, so this is the maximum." },
+        ],
+        answer: t`p = \$25,\quad R = \$2500`,
+        check: { operation: "critical-points", expression: "x(200 - 4x)", rangeMin: "0", rangeMax: "50", expected: "25" },
+      },
+    ],
+    faqs: [
+      {
+        q: "What are the steps to solve an optimization problem?",
+        a: "Draw and label a picture, write the objective and the constraint, use the constraint to get a function of one variable, find its domain, solve f′(x) = 0, confirm the absolute maximum or minimum, and answer the question with units.",
+      },
+      {
+        q: "What is the difference between the objective and the constraint?",
+        a: "The objective is the quantity you want to make as large or as small as possible, such as area. The constraint is the fixed condition that links the variables, such as a perimeter of 100 m.",
+      },
+      {
+        q: "How do I know whether the critical point is a maximum or a minimum?",
+        a: "Compare values at the critical points and endpoints on a closed interval, or use the first or second derivative test. If there is only one critical point and it is a local maximum, it is also the absolute maximum on that interval.",
+      },
+      {
+        q: "Why do optimization answers so often come out as squares?",
+        a: "Symmetry. When nothing distinguishes the two sides, as with a plain rectangle and a fixed perimeter, the best shape treats them equally. Add an asymmetry, like a river along one side, and the answer changes.",
+      },
+      {
+        q: "Can the maximum be at an endpoint?",
+        a: "Yes. On a closed interval the absolute maximum or minimum can occur at an endpoint, which is why the closed interval method compares the endpoint values too.",
+      },
+    ],
+    calculator: { href: "/critical-points-calculator", label: "Find and classify the critical points of your objective function" },
   },
 ];
 

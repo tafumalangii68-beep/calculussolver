@@ -31,6 +31,9 @@ export interface WorkedExample {
     upper2?: string;
     point?: string;
     side?: "both" | "left" | "right";
+    /** Critical points: search interval (the domain of an optimization problem). */
+    rangeMin?: string;
+    rangeMax?: string;
   };
 }
 

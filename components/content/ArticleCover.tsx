@@ -147,6 +147,26 @@ function Motif({ slug, id }: { slug: string; id: (name: string) => string }) {
           </text>
         </g>
       );
+    case "how-to-solve-optimization-problems-in-calculus":
+      // A fence-style objective A(x) = x(b − x) on [0, b]: zero at both ends, maximum in the middle.
+      return (
+        <g>
+          <path d="M90 280 H520 M110 300 V40" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="2" />
+          <path d="M110 280 Q 300 -60, 490 280" fill="#7438f5" fillOpacity="0.16" />
+          <path d="M110 280 Q 300 -60, 490 280" fill="none" stroke="#c4a8ff" strokeWidth="5" strokeLinecap="round" />
+          <path d="M240 110 H360" stroke="#3fd1c1" strokeWidth="4" strokeLinecap="round" />
+          <path d="M300 110 V280" stroke="#ffffff" strokeOpacity="0.4" strokeWidth="2" strokeDasharray="6 6" />
+          <circle cx="300" cy="110" r="9" fill="#ffffff" stroke="#7438f5" strokeWidth="4" />
+          <circle cx="110" cy="280" r="6" fill="#fbbf6a" />
+          <circle cx="490" cy="280" r="6" fill="#fbbf6a" />
+          <g fontSize="22" style={math}>
+            <text x="270" y="86" fill="#ffffff">max</text>
+            <text x="372" y="118" fill="#3fd1c1">{"f′ = 0"}</text>
+            <text x="102" y="312" fill="#fbbf6a">a</text>
+            <text x="484" y="312" fill="#fbbf6a">b</text>
+          </g>
+        </g>
+      );
     case "how-to-find-limits-at-infinity-and-horizontal-asymptotes":
       // A curve levelling off towards a different dashed horizontal asymptote at each end.
       return (

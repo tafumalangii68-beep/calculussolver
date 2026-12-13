@@ -144,6 +144,11 @@ export const guides: Guide[] = [
           },
           {
             type: "p",
+            text: "Put those maxima and minima to work on real questions, such as the largest fenced area or the cheapest can, in",
+            link: { href: "/blog/how-to-solve-optimization-problems-in-calculus", label: "How to Solve Optimization Problems in Calculus" },
+          },
+          {
+            type: "p",
             text: "Differentiate twice and the second derivative shows where a graph bends up or down. Put it to work in",
             link: { href: "/blog/how-to-identify-inflection-points-using-the-second-derivative", label: "How to Identify Inflection Points Using the Second Derivative" },
           },

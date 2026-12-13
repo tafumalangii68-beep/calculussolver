@@ -161,6 +161,8 @@ export default function HowItWorksPage() {
         <strong>Try it:</strong> <Link href="/critical-points-calculator">Critical Points Calculator</Link>
         {" · "}
         <strong>Learn it:</strong> <Link href="/blog/how-to-find-critical-points-and-classify-them">How to find and classify critical points</Link>
+        {" · "}
+        <Link href="/blog/how-to-solve-optimization-problems-in-calculus">How to solve optimization problems</Link>
       </p>
 
       <h2>9. Partial derivatives</h2>
