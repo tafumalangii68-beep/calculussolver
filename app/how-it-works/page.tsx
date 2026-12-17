@@ -179,6 +179,8 @@ export default function HowItWorksPage() {
         <Link href="/clairauts-theorem-calculator">Clairaut&apos;s Theorem Calculator</Link>, which computes f<sub>xy</sub> and f<sub>yx</sub> and compares them
         {" · "}
         <strong>Learn it:</strong> <Link href="/blog/what-partial-derivatives-mean-geometrically">What partial derivatives mean geometrically</Link>
+        {" · "}
+        <Link href="/blog/clairauts-theorem-explained">Clairaut&apos;s theorem explained</Link>
       </p>
 
       <h2>10. Double integrals</h2>

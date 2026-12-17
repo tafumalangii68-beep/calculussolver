@@ -245,7 +245,7 @@ export const derivativeCalculators: CalculatorPage[] = [
     ],
     related: ["mixed-partial-derivative-calculator", "clairauts-theorem-calculator", "implicit-differentiation-calculator", "double-integral-calculator"],
     guide: { href: "/guides/derivative-rules", label: "The derivative rules every partial derivative uses" },
-    articles: ["what-partial-derivatives-mean-geometrically", "how-to-find-the-derivative-of-a-function"],
+    articles: ["what-partial-derivatives-mean-geometrically", "clairauts-theorem-explained", "how-to-find-the-derivative-of-a-function"],
   },
 
   {

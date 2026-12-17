@@ -1236,6 +1236,11 @@ export const posts: Guide[] = [
             text: "To compute f_xx, f_yy and f_xy for any function with every step shown, use the mixed partial derivative calculator. To check that f_xy and f_yx agree, use",
             link: { href: "/clairauts-theorem-calculator", label: "the Clairaut's theorem calculator" },
           },
+          {
+            type: "p",
+            text: "Why the two mixed partials agree, the one condition the theorem needs, and the famous function where they differ are explained in",
+            link: { href: "/blog/clairauts-theorem-explained", label: "Clairaut's Theorem Explained" },
+          },
         ],
       },
       {
@@ -2705,6 +2710,249 @@ export const posts: Guide[] = [
       },
     ],
     calculator: { href: "/critical-points-calculator", label: "Find and classify the critical points of your objective function" },
+  },
+  {
+    slug: "clairauts-theorem-explained",
+    titleClass: "text-blog-clairaut",
+    image: { src: "/images/blog-clairaut.webp", alt: "A saddle-shaped wireframe surface with one marked point, two pairs of arrows along perpendicular directions and a dashed loop around the point", width: 1536, height: 1024, caption: "At a point on a smooth surface, the twist measured along x then y equals the twist measured along y then x: f_xy = f_yx." },
+    published: "2026-12-17",
+    title: "Clairaut's Theorem Explained: When Are Mixed Partials Equal?",
+    metaTitle: "Clairaut's Theorem Explained: When Are Mixed Partials Equal?",
+    description:
+      "Clairaut's theorem says f_xy = f_yx when the mixed partials are continuous. Learn what it means, why it works, when it fails, and seven worked examples.",
+    intro:
+      "Differentiate f(x, y) with respect to x and then y, or with respect to y and then x: do you get the same answer? Almost always, yes, and Clairaut's theorem (also called Schwarz's theorem) says exactly when. This guide explains the statement and its notation, why the order does not matter, the one condition that must hold, a famous function where it fails, and how the theorem is used, with seven worked examples.",
+    sections: [
+      {
+        id: "statement",
+        heading: "What Clairaut's theorem says",
+        blocks: [
+          {
+            type: "p",
+            text: "Let f be a function of x and y defined on an open disk around the point (a, b). If the mixed partial derivatives f_xy and f_yx are both continuous on that disk, then they are equal at (a, b):",
+          },
+          { type: "math", latex: t`f_{xy}(a, b) = f_{yx}(a, b) \qquad\text{that is}\qquad \frac{\partial^{2} f}{\partial y\,\partial x} = \frac{\partial^{2} f}{\partial x\,\partial y}` },
+          {
+            type: "p",
+            text: "In words: when the second partial derivatives are continuous, the order in which you take the two partial derivatives does not matter. Polynomials, exponentials, sines, cosines, logarithms and their combinations all satisfy the condition wherever they are defined, so for nearly every function in a calculus course f_xy = f_yx.",
+          },
+        ],
+      },
+      {
+        id: "notation",
+        heading: "Reading the notation for mixed partials",
+        blocks: [
+          {
+            type: "p",
+            text: "The two common notations list the variables in opposite orders, which is the most frequent source of confusion:",
+          },
+          {
+            type: "list",
+            items: [
+              "Subscripts read left to right: f_xy means differentiate with respect to x first, then y.",
+              "Leibniz notation reads right to left, from the inside out: ∂²f/∂y∂x means ∂/∂y of ∂f/∂x, so x first, then y. This is f_xy.",
+              "f_xx and f_yy are not mixed partials: they differentiate twice in the same variable.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Clairaut's theorem is what makes this confusion harmless in practice: for continuous mixed partials, both orders give the same function. To compute and compare both orders for any function, use",
+            link: { href: "/clairauts-theorem-calculator", label: "the Clairaut's theorem calculator" },
+          },
+        ],
+      },
+      {
+        id: "method",
+        heading: "How to check Clairaut's theorem, step by step",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Step 1: Find f_x by differentiating with respect to x, treating y as a constant.",
+              "Step 2: Differentiate f_x with respect to y to get f_xy.",
+              "Step 3: Find f_y by differentiating with respect to y, treating x as a constant.",
+              "Step 4: Differentiate f_y with respect to x to get f_yx.",
+              "Step 5: Simplify both and compare. Check that they are continuous near the point you care about.",
+            ],
+          },
+          {
+            type: "p",
+            text: "If you only need the mixed partial, the theorem lets you pick whichever order is easier and skip the other. For more on computing partial derivatives one stage at a time, see",
+            link: { href: "/mixed-partial-derivative-calculator", label: "the mixed partial derivative calculator" },
+          },
+        ],
+      },
+      {
+        id: "why",
+        heading: "Why the order does not matter",
+        blocks: [
+          {
+            type: "p",
+            text: "Both mixed partials come from the same difference quotient. Step h in x and k in y, and look at the corners of the small rectangle:",
+          },
+          { type: "math", latex: t`\Delta(h, k) = \frac{f(a + h, b + k) - f(a + h, b) - f(a, b + k) + f(a, b)}{h\,k}` },
+          {
+            type: "p",
+            text: "Group the four terms one way and Δ is a difference of x-slopes taken at two y-values, which tends to f_xy. Group them the other way and it is a difference of y-slopes at two x-values, which tends to f_yx. Δ treats x and y symmetrically. With continuous mixed partials (applying the mean value theorem twice), both limits are the same number.",
+          },
+          {
+            type: "p",
+            text: "Geometrically, f_xy measures the twist of the surface z = f(x, y): how fast the slope in the x direction changes as you move in the y direction. Clairaut's theorem says this twist looks the same from both directions. For more on that picture, read",
+            link: { href: "/blog/what-partial-derivatives-mean-geometrically", label: "What Partial Derivatives Mean Geometrically" },
+          },
+        ],
+      },
+      {
+        id: "counterexample",
+        heading: "When mixed partials are not equal",
+        blocks: [
+          {
+            type: "p",
+            text: "The condition matters. The classic counterexample is",
+          },
+          { type: "math", latex: t`f(x, y) = \begin{cases} \dfrac{xy\left(x^{2} - y^{2}\right)}{x^{2} + y^{2}}, & (x, y) \ne (0, 0) \\[2mm] 0, & (x, y) = (0, 0) \end{cases}` },
+          {
+            type: "p",
+            text: "Along the y-axis, f_x(0, y) = −y, so f_xy(0, 0) = −1. Along the x-axis, f_y(x, 0) = x, so f_yx(0, 0) = 1. The mixed partials exist at the origin but are different, because they are not continuous there.",
+          },
+          { type: "math", latex: t`f_{xy}(0, 0) = -1 \ne 1 = f_{yx}(0, 0)` },
+          {
+            type: "p",
+            text: "Away from the origin this f is a smooth fraction, so f_xy = f_yx everywhere else. Failures like this only happen at special points of piecewise-defined functions, never for the everyday functions you differentiate by the usual rules.",
+          },
+        ],
+      },
+      {
+        id: "uses",
+        heading: "Where Clairaut's theorem is used",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Saving work: compute the mixed partial in whichever order is easier.",
+              "The second derivative test for f(x, y): D = f_xx f_yy − (f_xy)² uses a single mixed partial, which only makes sense because f_xy = f_yx.",
+              "The Hessian matrix of second partials is symmetric, which is why it has real eigenvalues.",
+              "Higher orders: f_xyy = f_yxy = f_yyx when the third partials are continuous, so only the number of x's and y's matters.",
+              "Testing for an exact differential M dx + N dy: if it is the differential of some f, then M = f_x and N = f_y, so M_y = N_x by Clairaut's theorem.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mistakes",
+        heading: "Common mistakes to avoid",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Reading ∂²f/∂y∂x as \"y first\". Leibniz notation works from the inside out, so it is x first.",
+              "Forgetting to treat the other variable as a constant at each stage.",
+              "Concluding that f_xy ≠ f_yx because the two answers look different. Simplify both, or compare them at a few points, before deciding.",
+              "Assuming the theorem holds at every point of a piecewise function. Check continuity of the mixed partials at the special point.",
+              "Confusing f_xy with f_x · f_y. The mixed partial is a second derivative, not a product of first derivatives.",
+            ],
+          },
+        ],
+      },
+    ],
+    examples: [
+      {
+        title: "A polynomial",
+        problem: t`f(x, y) = x^{3}y^{2} + 4xy`,
+        steps: [
+          { text: "x first, then y:", math: t`f_{x} = 3x^{2}y^{2} + 4y \;\Rightarrow\; f_{xy} = 6x^{2}y + 4` },
+          { text: "y first, then x:", math: t`f_{y} = 2x^{3}y + 4x \;\Rightarrow\; f_{yx} = 6x^{2}y + 4` },
+          { text: "Equal, as polynomials always are." },
+        ],
+        answer: t`f_{xy} = f_{yx} = 6x^{2}y + 4`,
+        check: { operation: "clairaut", expression: "x^3 y^2 + 4x y", variable: "x", variable2: "y", expected: "6x^2 y + 4" },
+      },
+      {
+        title: "A sine of a product",
+        problem: t`f(x, y) = \sin(xy)`,
+        steps: [
+          { text: "x first (chain rule), then y (product rule):", math: t`f_{x} = y\cos(xy) \;\Rightarrow\; f_{xy} = \cos(xy) - xy\sin(xy)` },
+          { text: "y first, then x:", math: t`f_{y} = x\cos(xy) \;\Rightarrow\; f_{yx} = \cos(xy) - xy\sin(xy)` },
+        ],
+        answer: t`f_{xy} = f_{yx} = \cos(xy) - xy\sin(xy)`,
+        check: { operation: "clairaut", expression: "sin(x y)", variable: "x", variable2: "y", expected: "cos(x y) - x y sin(x y)" },
+      },
+      {
+        title: "An exponential",
+        problem: t`f(x, y) = e^{x^{2}y}`,
+        steps: [
+          { text: "x first:", math: t`f_{x} = 2xy\,e^{x^{2}y} \;\Rightarrow\; f_{xy} = 2x\,e^{x^{2}y} + 2xy\cdot x^{2}e^{x^{2}y} = 2x\left(1 + x^{2}y\right)e^{x^{2}y}` },
+          { text: "y first:", math: t`f_{y} = x^{2}e^{x^{2}y} \;\Rightarrow\; f_{yx} = 2x\,e^{x^{2}y} + x^{2}\cdot 2xy\,e^{x^{2}y} = 2x\left(1 + x^{2}y\right)e^{x^{2}y}` },
+        ],
+        answer: t`f_{xy} = f_{yx} = 2x\left(1 + x^{2}y\right)e^{x^{2}y}`,
+        check: { operation: "clairaut", expression: "e^(x^2 y)", variable: "x", variable2: "y", expected: "2x (1 + x^2 y) e^(x^2 y)" },
+      },
+      {
+        title: "Choosing the easier order",
+        problem: t`f(x, y) = xy\ln x`,
+        steps: [
+          { text: "y first is easier, because y appears only as a factor:", math: t`f_{y} = x\ln x \;\Rightarrow\; f_{yx} = \ln x + 1` },
+          { text: "x first needs the product rule, and gives the same result:", math: t`f_{x} = y\ln x + y \;\Rightarrow\; f_{xy} = \ln x + 1` },
+        ],
+        answer: t`f_{xy} = f_{yx} = \ln x + 1`,
+        check: { operation: "clairaut", expression: "x y ln(x)", variable: "x", variable2: "y", expected: "ln(x) + 1" },
+      },
+      {
+        title: "Distance from the origin",
+        problem: t`f(x, y) = \sqrt{x^{2} + y^{2}}`,
+        steps: [
+          { text: "x first:", math: t`f_{x} = \frac{x}{\sqrt{x^{2} + y^{2}}} \;\Rightarrow\; f_{xy} = -\frac{xy}{\left(x^{2} + y^{2}\right)^{3/2}}` },
+          { text: "By symmetry, f_y = y/√(x² + y²) and f_yx gives the same fraction." },
+          { text: "The formula holds away from the origin, where f is smooth. At (0, 0) the first partials do not even exist." },
+        ],
+        answer: t`f_{xy} = f_{yx} = -\frac{xy}{\left(x^{2} + y^{2}\right)^{3/2}}`,
+        check: { operation: "clairaut", expression: "sqrt(x^2 + y^2)", variable: "x", variable2: "y", expected: "-x y/(x^2 + y^2)^(3/2)" },
+      },
+      {
+        title: "An inverse tangent",
+        problem: t`f(x, y) = \arctan\!\left(\frac{y}{x}\right)`,
+        steps: [
+          { text: "x first:", math: t`f_{x} = -\frac{y}{x^{2} + y^{2}} \;\Rightarrow\; f_{xy} = -\frac{\left(x^{2} + y^{2}\right) - y\cdot 2y}{\left(x^{2} + y^{2}\right)^{2}} = \frac{y^{2} - x^{2}}{\left(x^{2} + y^{2}\right)^{2}}` },
+          { text: "y first:", math: t`f_{y} = \frac{x}{x^{2} + y^{2}} \;\Rightarrow\; f_{yx} = \frac{\left(x^{2} + y^{2}\right) - x\cdot 2x}{\left(x^{2} + y^{2}\right)^{2}} = \frac{y^{2} - x^{2}}{\left(x^{2} + y^{2}\right)^{2}}` },
+        ],
+        answer: t`f_{xy} = f_{yx} = \frac{y^{2} - x^{2}}{\left(x^{2} + y^{2}\right)^{2}}`,
+        check: { operation: "clairaut", expression: "atan(y/x)", variable: "x", variable2: "y", expected: "(y^2 - x^2)/(x^2 + y^2)^2" },
+      },
+      {
+        title: "A separable sum",
+        problem: t`f(x, y) = x^{2} + y^{2}`,
+        steps: [
+          { text: "x first:", math: t`f_{x} = 2x \;\Rightarrow\; f_{xy} = 0` },
+          { text: "y first:", math: t`f_{y} = 2y \;\Rightarrow\; f_{yx} = 0` },
+          { text: "When f is a sum of a function of x and a function of y, the mixed partials are always 0: the surface has no twist." },
+        ],
+        answer: t`f_{xy} = f_{yx} = 0`,
+        check: { operation: "clairaut", expression: "x^2 + y^2", variable: "x", variable2: "y", expected: "0" },
+      },
+    ],
+    faqs: [
+      {
+        q: "What does Clairaut's theorem state?",
+        a: "If the mixed partial derivatives f_xy and f_yx are continuous near a point, they are equal there. So the order in which you take two partial derivatives does not matter.",
+      },
+      {
+        q: "Is Clairaut's theorem the same as Schwarz's theorem?",
+        a: "Yes. It is also called Schwarz's theorem or the symmetry of second derivatives. Different textbooks use different names for the same result.",
+      },
+      {
+        q: "When are mixed partial derivatives not equal?",
+        a: "Only when they are not continuous at the point. The standard example is f = xy(x² − y²)/(x² + y²) with f(0, 0) = 0, where f_xy(0, 0) = −1 but f_yx(0, 0) = 1.",
+      },
+      {
+        q: "Does ∂²f/∂y∂x mean x first or y first?",
+        a: "x first. Leibniz notation works from the inside out: ∂²f/∂y∂x is ∂/∂y of ∂f/∂x, which is f_xy in subscript notation.",
+      },
+      {
+        q: "Does Clairaut's theorem work for third derivatives?",
+        a: "Yes. If the third partials are continuous, f_xxy = f_xyx = f_yxx: only how many times you differentiate in each variable matters, not the order.",
+      },
+    ],
+    calculator: { href: "/clairauts-theorem-calculator", label: "Compute f_xy and f_yx and compare them with the Clairaut's Theorem Calculator" },
   },
 ];
 

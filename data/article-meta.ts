@@ -81,6 +81,15 @@ export const articleMeta: Record<string, ArticleMeta> = {
       { after: "mvt", kind: "tip", text: "To find c, solve f(c) = f_avg and keep only the solutions that lie in [a, b]." },
     ],
   },
+  "clairauts-theorem-explained": {
+    category: "Multivariable",
+    related: ["clairauts-theorem-calculator", "mixed-partial-derivative-calculator", "partial-derivative-calculator"],
+    callouts: [
+      { after: "statement", kind: "tip", text: "If f is built from polynomials, exponentials, trig functions and logs, Clairaut's theorem applies wherever f is defined: f_xy = f_yx." },
+      { after: "notation", kind: "note", text: "f_xy (subscripts) and ∂²f/∂y∂x (Leibniz) mean the same thing: x first, then y. The two notations list the variables in opposite orders." },
+      { after: "counterexample", kind: "note", text: "A counterexample needs mixed partials that are not continuous at a point, which only happens for specially built, piecewise functions." },
+    ],
+  },
   "how-to-solve-optimization-problems-in-calculus": {
     category: "Derivatives",
     related: ["critical-points-calculator", "derivative-calculator", "second-derivative-calculator"],

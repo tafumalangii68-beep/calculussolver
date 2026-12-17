@@ -130,7 +130,7 @@ export const extraCalculators: CalculatorPage[] = [
     ],
     related: ["partial-derivative-calculator", "clairauts-theorem-calculator", "second-derivative-calculator"],
     guide: { href: "/guides/derivative-rules", label: "The derivative rules used in each stage" },
-    articles: ["what-partial-derivatives-mean-geometrically"],
+    articles: ["what-partial-derivatives-mean-geometrically", "clairauts-theorem-explained"],
   },
 
   {
@@ -235,7 +235,7 @@ export const extraCalculators: CalculatorPage[] = [
     ],
     related: ["mixed-partial-derivative-calculator", "partial-derivative-calculator", "implicit-differentiation-calculator"],
     guide: { href: "/guides/derivative-rules", label: "The derivative rules behind each partial" },
-    articles: ["what-partial-derivatives-mean-geometrically"],
+    articles: ["clairauts-theorem-explained", "what-partial-derivatives-mean-geometrically"],
   },
 
   {
@@ -341,7 +341,7 @@ export const extraCalculators: CalculatorPage[] = [
     ],
     related: ["derivative-calculator", "second-derivative-calculator", "chain-rule-calculator"],
     guide: { href: "/guides/derivative-rules", label: "Derivative rules explained with examples" },
-    articles: ["how-to-find-the-derivative-of-a-function", "how-to-identify-inflection-points-using-the-second-derivative", "how-to-find-a-taylor-polynomial"],
+    articles: ["how-to-find-the-derivative-of-a-function", "clairauts-theorem-explained", "how-to-identify-inflection-points-using-the-second-derivative", "how-to-find-a-taylor-polynomial"],
   },
 
   {

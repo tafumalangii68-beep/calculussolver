@@ -147,6 +147,47 @@ function Motif({ slug, id }: { slug: string; id: (name: string) => string }) {
           </text>
         </g>
       );
+    case "clairauts-theorem-explained":
+      // f → f_x → f_xy and f → f_y → f_yx, meeting at one box: the order does not matter.
+      return (
+        <g>
+          <g fill="none" stroke="#c4a8ff" strokeWidth="3" strokeLinecap="round">
+            <path d="M150 170 L280 90 M150 170 L280 250" />
+            <path d="M340 90 L420 150 M340 250 L420 190" />
+          </g>
+          <g fontSize="15" fill="#ffffff" fillOpacity="0.7" style={math}>
+            <text x="196" y="116">∂x</text>
+            <text x="196" y="236">∂y</text>
+            <text x="402" y="112">∂y</text>
+            <text x="402" y="240">∂x</text>
+          </g>
+          {(
+            [
+              [120, 170, ""],
+              [310, 90, "x"],
+              [310, 250, "y"],
+            ] as const
+          ).map(([x, y, sub]) => (
+            <g key={sub || "f"}>
+              <rect x={x - 32} y={y - 24} width="64" height="48" rx="14" fill="#ffffff" fillOpacity="0.08" stroke="#c4a8ff" strokeOpacity="0.7" />
+              <text x={sub ? x - 4 : x} y={y + 8} textAnchor="middle" fill="#ffffff" fontSize="24" style={math}>
+                f
+                {sub && (
+                  <tspan fontSize="15" dy="6">
+                    {sub}
+                  </tspan>
+                )}
+              </text>
+            </g>
+          ))}
+          <rect x="420" y="138" width="148" height="64" rx="16" fill="#3fd1c1" fillOpacity="0.16" stroke="#3fd1c1" strokeWidth="2.5" />
+          <text x="494" y="178" textAnchor="middle" fill="#3fd1c1" fontSize="22" style={math}>
+            f<tspan fontSize="14" dy="6">xy</tspan>
+            <tspan dy="-6"> = f</tspan>
+            <tspan fontSize="14" dy="6">yx</tspan>
+          </text>
+        </g>
+      );
     case "how-to-solve-optimization-problems-in-calculus":
       // A fence-style objective A(x) = x(b − x) on [0, b]: zero at both ends, maximum in the middle.
       return (
